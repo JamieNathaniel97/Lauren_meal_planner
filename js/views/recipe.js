@@ -66,7 +66,7 @@ export function renderRecipe({ app, view, route }) {
 
   view.innerHTML = `
     <section class="hero${photoUrl ? " has-photo" : ""}" style="--c:${c.color}">
-      ${photoUrl ? `<img class="hero-photo" src="${esc(photoUrl)}" alt="" decoding="async" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('has-photo')">` : ""}
+      ${photoUrl ? `<img class="hero-photo" src="${esc(photoUrl)}" alt="" decoding="async" onerror="var p=this.parentNode;this.remove();p&&p.classList.remove('has-photo')">` : ""}
       <div class="hero-text">
         <div class="emoji" aria-hidden="true">${c.emoji}</div>
         <h2>${esc(r.name)}</h2>
