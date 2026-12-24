@@ -37,16 +37,27 @@ export const MEAL_TYPES = [
   { id: "dessert", label: "Dessert" },
 ];
 
-// Where imported recipes come from (all CC BY-SA 4.0). Shown in Profile > Credits.
+// Where imported recipes come from. Shown in Profile > Credits.
+// sharedAlike: under CC BY-SA 4.0, so our adapted versions are too. The rest are in the public domain.
 export const SOURCES = {
-  ForkRecipe: { url: "https://github.com/futurechef/forkrecipe-recipes", note: "the ForkRecipe open recipe dataset, by FoodML and contributors" },
-  UniTools: { url: "https://theunitools.com/en/data", note: "UniTools World Recipes, theunitools.com" },
+  "Wikibooks Cookbook": { url: "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents", note: "by the contributors to Wikibooks", shareAlike: true },
+  UniTools: { url: "https://theunitools.com/en/data", note: "UniTools World Recipes, theunitools.com", shareAlike: true },
+  ForkRecipe: { url: "https://github.com/futurechef/forkrecipe-recipes", note: "the ForkRecipe open recipe dataset, by FoodML and contributors", shareAlike: true },
+  MedlinePlus: { url: "https://medlineplus.gov/recipes/", note: "courtesy of MedlinePlus from the National Library of Medicine" },
+  "Public Domain Recipes": { url: "https://publicdomainrecipes.com/", note: "by its contributors" },
+  "based.cooking": { url: "https://based.cooking/", note: "by its contributors" },
+  HowToCook: { url: "https://github.com/Anduin2017/HowToCook", note: "translated from the Chinese; by its contributors" },
+};
+export const LICENCE_URLS = {
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "Public domain (Unlicense)": "https://unlicense.org/",
+  "Public domain": "https://medlineplus.gov/about/using/usingcontent/",
 };
 
 // Diet tags are worked out from ingredients in derive.js.
 export const DIETS = [
   { id: "gluten-free", label: "Gluten-free", short: "GF" },
-  { id: "nut-free", label: "Nut-free (peanuts & tree nuts)", short: "NF" },
+  { id: "nut-free", label: "Nut-free (no peanuts, tree nuts or lupin)", short: "NF" },
   { id: "vegetarian", label: "Vegetarian", short: "V" },
   { id: "vegan", label: "Vegan", short: "VG" },
   { id: "pescatarian", label: "Pescatarian", short: "P" },

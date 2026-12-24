@@ -45,8 +45,11 @@ export function formatQty(qty, unit) {
   return `${num} ${plural}`;
 }
 
+/** 45 -> "45 min", 90 -> "1 hr 30 min", 855 -> "14 hr", 4320 -> "3 days". */
 export function minutes(m) {
   if (m < 60) return `${m} min`;
+  if (m >= 2160) return `${niceNumber(Math.round(m / 720) / 2)} days`;
+  if (m >= 600) return `${Math.round(m / 60)} hr`;
   const h = Math.floor(m / 60), r = m % 60;
   return r ? `${h} hr ${r} min` : `${h} hr`;
 }

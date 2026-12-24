@@ -1,0 +1,41 @@
+# Slips in the originals' ingredient lists, corrected by hand before a line is read.
+# recipe id | words in the source's line | the line to use instead ("-" leaves it out) | why
+# Words that start with "?" may be missing: two pages of the source have the same name.
+# A line that starts with "!" is needed, even though it stood under a heading such as "Serving".
+wb-bbq-pork-fried-rice | 2½ tbsp salt | ½ tsp salt | 37 g of salt in the marinade, which also has soy sauce
+wb-bbq-pork-fried-rice | 2 tbsp salt | salt, to taste | another 30 g of salt on top of soy sauce, stock powder and oyster sauce
+wb-bbq-pork-fried-rice | 2 tbsp chicken bouillon powder | 2 tsp chicken bouillon powder | as above
+wb-pattaya-fried-rice | 1 tbsp salt | salt, to taste | 15 g of salt for 3 people, with fish sauce as well
+wb-pattaya-fried-rice | 1½ tbsp pepper | ½ tsp pepper | as above
+wb-paneer-butter-masala | 5 tsp garlic paste | ½ tsp garlic paste | a lost decimal point: the next line has the same slip
+wb-paneer-butter-masala | 5 tsp hing powder | ½ tsp hing powder | asafoetida is used by the pinch
+wb-steak-enchiladas | inside skirt steak | 2 pounds inside skirt steak | "8-10 pounds" for 24 small tortillas
+wb-dharwad-pedha-sweetened-paneer-cheese | milk (full fat) | 1 litre milk (full fat) | the milk for the curds has no amount
+wb-dharwad-pedha-sweetened-paneer-cheese | lime juice | 2 tbsp lime juice | enough to split a litre of milk
+wb-quail-egg-and-chili-jangjorim | quail eggs | 20 quail eggs | no amount given; suits 240 ml of soy sauce
+wb-hamburger-stoup | 2 cans (16 oz) corn | 16 oz corn | this page gives the weight of all the tins together
+wb-sausage-and-tortellini-soup | 2 cartons (1 pound) | 1 pound sliced mushrooms | as above
+pd-stuffed-round-squash | 4 round squash | 4 round courgettes | one per person, stuffed whole
+wb-vanillekipferl-almond-crescent-cookies | 2 packets (16 g) of vanilla sugar | 16 g vanilla sugar | a packet is 8 g
+wb-pho-bo-vietnamese-beef-noodle-soup | finely sliced beef sirloin | 400 g finely sliced beef sirloin | no amount given
+wb-pho-bo-vietnamese-beef-noodle-soup | thin, flat rice noodles | ! 400 g dried flat rice noodles, soaked in hot water until soft and drained | no amount given, and "Serving" made the noodles optional
+wb-pho-ga-vietnamese-chicken-noodle-soup | pho rice noodles | ! 600 g dried flat rice noodles | as above; 100 g for each half litre of broth
+wb-beef-fajitas | tortillas | ! 12 flour tortillas | as above
+wb-rainbow-cake | red, orange, yellow, green | 3 tsp food colouring (½ tsp each in six colours) | "orange" was read as the fruit
+wb-microwaved-artichoke | dips, such as | - | a serving suggestion
+wb-gyuveche-bulgarian-casserole | fresh greens (optional) | Parsley, dill or celery leaves (optional) | herbs, not spinach
+wb-mato-de-pedralbes-spanish-maize-custard | maize flour | 100 grams cornflour | the starch: a milk custard that sets and is turned out
+wb-shrimp-hooman-goan-shrimp-curry | 1 drumstick (frozen works fine) | 1 moringa pod (“drumstick”, sold frozen in Indian shops) | the vegetable, not a chicken leg
+wb-khao-pad-thai-fried-rice | 1 cup cooked meat | 1 cup cooked chicken, pork or prawns | "meat" was read as beef
+wb-twice-baked-potatoes | ? 4 ea. (7–9 ounces) medium Russet | 4 medium Russet potatoes (7–9 ounces each) | the weight is for one potato
+wb-spicy-fried-rice | 30 g chile powder | 2 tsp chile powder | 30 g on top of 50 g of fresh chillies, for 3
+wb-spicy-fried-rice | 1 tbsp salt | salt, to taste | with soy sauce, fish sauce and stock powder as well
+wb-spicy-fried-rice | 1 tbsp pepper | ½ tsp pepper | as above
+wb-nigerian-egg-roll | 1 tablespoon nutmeg | 1 teaspoon nutmeg | over a gram in each roll would be overpowering
+wb-green-chili-beef-stew | green new mexican chiles | 3 green peppers, roasted and peeled | New Mexican chillies are large and mild; six hot ones would be a different dish
+wb-pan-de-jamon | ¼ lb (220 g) thin-sliced | 220 g thin-sliced cured ham | 220 g is ½ lb, and ¼ lb would hardly cover the dough
+wb-mung-bean-and-brown-rice-curry | 1½ cups oil | ½ cup (120 ml) oil | 360 ml of oil in a marinade for four is a slip
+pd-herbs-pizza | 15 g brewer's yeast | 15 g fresh yeast | Italian "lievito di birra" is ordinary baker's yeast
+pd-herbs-pizza | 500 g boiled herbs | 500 g spinach, boiled and squeezed dry (or chicory or other greens) | "herbs" here are leafy greens
+wb-miyan-shuwaka-hausa-bitter-leaf-soup | fermented locust beans | 4 tbsp fermented locust beans (daddawa) | 4 cups of this strong seasoning would be inedible
+wb-deep-fried-chiles-filled-with-chickpea-flour-mirchi-bhajji | long green peppers | 500 g long green peppers (about 14 large mild green chillies) | these are chillies of about 35 g, not bell peppers

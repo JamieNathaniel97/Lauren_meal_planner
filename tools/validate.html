@@ -12,6 +12,7 @@
 // match what the app shows. Run via tools/validate.py, or open
 // http://localhost:8000/tools/validate.html while serving the repo.
 import { loadCatalogue, stepsFor } from "../js/data.js";
+import { NOTE_ABOUT } from "../js/derive.js";
 import { CUISINE_BY_ID, MEAL_TYPES, TOOL_BY_ID, DIFFICULTY, SOURCES } from "../js/constants.js";
 
 const out = document.getElementById("out");
@@ -22,7 +23,8 @@ const say = (s = "") => lines.push(s);
 
 // Plausible kcal per portion by meal type (warn outside these).
 // Same ranges as KCAL_RANGE in tools/import_common.py.
-const KCAL_RANGE = { dinner: [250, 900], lunch: [200, 900], breakfast: [150, 750], snack: [60, 600], dessert: [100, 700], side: [40, 600] };
+// Outside these, the portions or an amount are probably wrong. Light soups, salads and small sides are fine.
+const KCAL_RANGE = { dinner: [120, 900], lunch: [100, 900], breakfast: [100, 750], snack: [20, 600], dessert: [60, 700], side: [10, 600] };
 const REQUIRED = ["id", "name", "description", "cuisine", "mealTypes", "servings", "prepMins", "cookMins",
   "difficulty", "spice", "cost", "tools", "ingredients"];
 const MEALS = new Set(MEAL_TYPES.map((m) => m.id));
@@ -48,6 +50,7 @@ try {
     if (ingIds.has(i.id)) problems.push(`ingredients.json: duplicate id "${i.id}"`);
     ingIds.add(i.id);
     if (!i.per100g || typeof i.per100g.kcal !== "number") problems.push(`ingredients.json: ${i.id}: missing per100g`);
+    if (i.checkLabel && !Object.values(NOTE_ABOUT).some((rx) => rx.test(i.checkLabel))) problems.push(`ingredients.json: ${i.id}: label warning isn't about gluten or nuts, so nobody would see it`);
     if (i.flags.includes("gluten") !== i.allergens.includes("gluten")) problems.push(`ingredients.json: ${i.id}: gluten flag and allergen disagree`);
   }
   const used = new Set();
@@ -60,6 +63,8 @@ try {
     for (const t of r.tools || []) if (!TOOL_BY_ID[t]) problems.push(`${r.id}: unknown tool "${t}"`);
     if (!DIFFICULTY[r.difficulty]) problems.push(`${r.id}: unknown difficulty "${r.difficulty}"`);
     if (!r.steps?.length) problems.push(`${r.id}: no steps`);
+    for (const k of ["prepMins", "cookMins", "waitMins"]) if (r[k] != null && !(Number.isInteger(r[k]) && r[k] >= 0)) problems.push(`${r.id}: bad ${k} ${r[k]}`);
+    if (!(r.prepMins + r.cookMins > 0)) problems.push(`${r.id}: no preparing or cooking time`);
     for (const v of r.variants || []) {
       const other = cat.recipes.find((x) => x.id === v.id);
       if (!other) problems.push(`${r.id}: variant "${v.id}" doesn't exist`);

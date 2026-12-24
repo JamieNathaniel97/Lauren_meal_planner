@@ -245,8 +245,12 @@ http://localhost:8000/tools/validate.html while serving the repo.
 - The profile starts empty. **"Coeliac + nut-free"** at the top of Profile
   sets it all in one tap: gluten-free and nut-free diets, the gluten,
   peanut and tree-nut allergens, and **Strict (coeliac)**.
-- With Strict (coeliac) on, any recipe that has a "check labels" ingredient
-  shows a red warning listing what to check. The recipe book chip
+- **Label warnings follow the profile.** Notes about gluten ("Processed meat
+  can contain wheat") only show to people who chose gluten-free (the diet or
+  the gluten allergy), and notes about nuts only to people who chose nut-free.
+  Nobody else sees them. With Strict (coeliac) on, the box is red. Ordinary
+  products such as sausages keep their ordinary name.
+- The recipe book chip
   **"Gluten-free & nut-free"** filters to those recipes for anyone.
 - Nutrition and allergen information is worked out from the ingredient list
   and is only a guide. Always check the packaging.

@@ -8,6 +8,7 @@
 const DEFAULT_UNIT_GRAMS = { tsp: 5, tbsp: 15, pinch: 0.5, ml: 1, g: 1, kg: 1000, l: 1000,
   sprig: 1, leaf: 0.3, slice: 25, bunch: 25, handful: 30, clove: 4, cm: 5, stick: 40, tin: 400 };
 
+const NUT_ALLERGENS = ["peanuts", "nuts", "lupin"];
 const MEAT_LIKE = ["meat", "pork", "fish", "shellfish", "animal-rennet", "gelatin"];
 
 /** Grams for one recipe line, 0 for "to taste", or null if the unit is unknown. */
@@ -67,8 +68,9 @@ export function deriveRecipe(recipe, ingById) {
   const diets = [];
   if (!has("gluten") && !allergens.has("gluten")) diets.push("gluten-free");
   // Nut-free also excludes pine nuts (not a legal tree-nut allergen, but
-  // avoided by people who avoid all nuts). Coconut is allowed; see containsCoconut.
-  if (!allergens.has("peanuts") && !allergens.has("nuts") && !has("pine-nut")) diets.push("nut-free");
+  // avoided by people who avoid all nuts) and lupin, which can set off a peanut
+  // allergy. Coconut is allowed; see containsCoconut.
+  if (!NUT_ALLERGENS.some((a) => allergens.has(a)) && !has("pine-nut")) diets.push("nut-free");
   if (vegetarian) diets.push("vegetarian");
   if (vegetarian && !has("dairy") && !has("egg") && !has("honey")) diets.push("vegan");
   if (!has("meat") && !has("pork") && !has("animal-rennet") && !has("gelatin")) diets.push("pescatarian");
@@ -85,6 +87,7 @@ export function deriveRecipe(recipe, ingById) {
     checkLabels,
     ingredientCount,
     totalMins: (recipe.prepMins || 0) + (recipe.cookMins || 0),
+    waitMins: recipe.waitMins || 0,   // chilling, soaking, rising... on top of totalMins
     perPortion,
     problems,
   };
@@ -111,6 +114,24 @@ export function fitsProfile(recipe, derived, profile, ingById) {
   return { ok: reasons.length === 0, reasons };
 }
 
+// What a "check the label" note is about. Every note must be about at least one (tools/validate.html checks).
+export const NOTE_ABOUT = { gluten: /gluten|wheat/i, nuts: /\bnuts?\b/i };
+
+/** Has this profile asked for gluten-free recipes? */
+export const wantsGlutenFree = (profile) => !!profile
+  && ((profile.diets || []).includes("gluten-free") || (profile.allergens || []).includes("gluten"));
+
+/** Has this profile asked for nut-free recipes? */
+export const wantsNutFree = (profile) => !!profile
+  && ((profile.diets || []).includes("nut-free") || ["nuts", "peanuts"].some((a) => (profile.allergens || []).includes(a)));
+
+/** The "check the label" notes to show: those about gluten only to people who asked for gluten-free
+ *  recipes, those about nuts only to people who asked for nut-free ones, and none to anyone else. */
+export function labelNotes(derived, profile) {
+  const gluten = wantsGlutenFree(profile), nuts = wantsNutFree(profile);
+  return derived.checkLabels.filter((c) => (gluten && NOTE_ABOUT.gluten.test(c.reason)) || (nuts && NOTE_ABOUT.nuts.test(c.reason)));
+}
+
 /** Optional extras in a recipe that clash with the profile (to warn about). */
 export function optionalClashes(recipe, profile, ingById) {
   if (!profile) return [];
@@ -123,7 +144,7 @@ export function optionalClashes(recipe, profile, ingById) {
     if (!ing) continue;
     const hit = ing.allergens.some((a) => bad.has(a))
       || (diets.has("gluten-free") && ing.flags.includes("gluten"))
-      || (diets.has("nut-free") && (ing.allergens.some((a) => a === "peanuts" || a === "nuts") || ing.flags.includes("pine-nut")))
+      || (diets.has("nut-free") && (ing.allergens.some((a) => NUT_ALLERGENS.includes(a)) || ing.flags.includes("pine-nut")))
       || ((diets.has("vegetarian") || diets.has("vegan")) && ing.flags.some((f) => MEAT_LIKE.includes(f)))
       || (diets.has("vegan") && ing.flags.some((f) => ["dairy", "egg", "honey"].includes(f)))
       || (diets.has("dairy-free") && ing.flags.includes("dairy"))

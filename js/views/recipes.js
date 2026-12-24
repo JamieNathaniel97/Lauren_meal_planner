@@ -8,6 +8,16 @@ import { esc, $, minutes } from "../ui.js";
 const state = { q: "", cuisine: "", meal: "", diet: "", tool: "", gfnf: false, showAll: false, scrollY: 0, limit: 60 };
 const PAGE = 60;   // cards drawn at a time; "Show more" adds another page
 
+// The words each recipe can be found by, worked out once: there are thousands of recipes.
+let texts = new Map(), textsFor = null;
+function searchTexts({ recipes, ingById }) {
+  if (textsFor !== recipes) {
+    texts = new Map(recipes.map((r) => [r.id, searchText(r, ingById)]));
+    textsFor = recipes;
+  }
+  return texts;
+}
+
 function searchText(r, ingById) {
   return [r.name, r.description, ...(r.tags || []), CUISINE_BY_ID[r.cuisine]?.label,
     ...r.ingredients.flatMap((l) => [ingById[l.id]?.name, ...(ingById[l.id]?.synonyms || [])])]
@@ -33,7 +43,7 @@ export function card(r, { unfit = false } = {}) {
       <div class="card-art" style="--c:${c.color}"><span aria-hidden="true">${c.emoji}</span>${photo}<span class="cuisine-label">${esc(c.label)}</span></div>
       <div class="card-body">
         <div class="card-title">${esc(r.name)}</div>
-        <div class="card-meta">${minutes(r.d.totalMins)} · ≈${r.d.perPortion.kcal} kcal</div>
+        <div class="card-meta">${r.timesEstimated ? "≈" : ""}${minutes(r.d.totalMins)}${r.d.waitMins >= 30 ? ` + ${minutes(r.d.waitMins)} waiting` : ""} · ≈${r.d.perPortion.kcal} kcal</div>
         <div class="badges">${badges.join("")}</div>
       </div>
     </a>`;
@@ -69,7 +79,7 @@ export function renderRecipes({ app, view, route }) {
     <button class="btn secondary block" id="more" hidden style="margin-top:14px"></button>`;
 
   const list = $("#list", view), countEl = $("#count", view), moreBtn = $("#more", view);
-  const texts = new Map(recipes.map((r) => [r.id, searchText(r, ingById)]));
+  const searchable = searchTexts(app.catalogue);
 
   function update(resetLimit = true) {
     if (resetLimit) state.limit = PAGE;
@@ -82,7 +92,7 @@ export function renderRecipes({ app, view, route }) {
       if (state.diet && !r.d.diets.includes(state.diet)) continue;
       if (state.tool && !r.tools.includes(state.tool)) continue;
       if (state.gfnf && !(r.d.diets.includes("gluten-free") && r.d.diets.includes("nut-free"))) continue;
-      if (words.length && !words.every((w) => texts.get(r.id).includes(w))) continue;
+      if (words.length && !words.every((w) => searchable.get(r.id).includes(w))) continue;
       const fit = fitsProfile(r, r.d, app.profile, ingById).ok;
       if (!fit && !state.showAll) { hidden++; continue; }
       shown.push({ r, fit });

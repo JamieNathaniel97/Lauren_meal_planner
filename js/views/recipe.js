@@ -1,7 +1,7 @@
 // One recipe: details, label warnings, scalable ingredients, steps.
 
-import { CUISINE_BY_ID, DIET_BY_ID, ALLERGEN_BY_ID, TOOL_BY_ID, DIFFICULTY, COST } from "../constants.js";
-import { fitsProfile, optionalClashes } from "../derive.js";
+import { CUISINE_BY_ID, DIET_BY_ID, ALLERGEN_BY_ID, TOOL_BY_ID, DIFFICULTY, COST, LICENCE_URLS } from "../constants.js";
+import { fitsProfile, labelNotes, NOTE_ABOUT, optionalClashes, wantsGlutenFree } from "../derive.js";
 import { stepsFor } from "../data.js";
 import { esc, $, formatQty, minutes } from "../ui.js";
 
@@ -14,6 +14,26 @@ function safeUrl(u) {
 }
 
 const SPICE = ["Not spicy", "Mild", "Medium", "Hot"];
+
+/** What we had to estimate because the original recipe doesn't say. */
+function estimateNote(r) {
+  if (r.timesEstimated && r.servingsEstimated) return "The original recipe doesn't say how long it takes or how many it serves, so both are estimates.";
+  if (r.timesEstimated) return "The original recipe doesn't say how long it takes, so these times are estimated from its method.";
+  if (r.servingsEstimated) return "The original recipe doesn't say how many it serves, so the number of servings is an estimate.";
+  return "";
+}
+
+/** Where an imported recipe came from, and its licence. */
+function creditLine(r) {
+  const src = r.source;
+  if (!src) return "";
+  const url = safeUrl(src.url), licence = src.licence || "CC BY-SA 4.0", licenceUrl = LICENCE_URLS[licence];
+  const link = (href, text) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+  const by = src.author && src.author !== src.name ? ` (${esc(src.author)})` : "";
+  const terms = /^public domain/i.test(licence) ? `, which is in the ${link(licenceUrl, "public domain")}` : `, licensed ${link(licenceUrl, licence)}`;
+  const swaps = /-(gf|nf|gfnf)$/.test(r.id) ? ", and the gluten-/nut-free swaps were made by this app" : "";
+  return `<p class="credit small muted">Adapted from ${link(url, src.name)}${by}${terms}. Amounts, diet tags and nutrition were worked out by this app${swaps}.</p>`;
+}
 
 export function renderRecipe({ app, view, route }) {
   const { recipes, ingById } = app.catalogue;
@@ -38,12 +58,15 @@ export function renderRecipe({ app, view, route }) {
       && !(x === "vegetarian" && d.diets.includes("vegan")))
     .map((x) => `<span class="badge">${esc(DIET_BY_ID[x].label.replace(/ \(.*\)/, ""))}</span>`).join("");
 
-  const labelList = d.checkLabels.map((l) => `<li><b>${esc(l.name)}</b>${l.optional ? " (optional)" : ""}: ${esc(l.reason)}</li>`).join("");
+  // Label warnings only appear for people whose profile asks for them, in the words of the recipe too.
+  const labels = labelNotes(d, profile);
+  const words = wantsGlutenFree(profile) ? (s) => s : (s) => s.replace(/ \(check the label\)/g, "");
+  const labelList = labels.map((l) => `<li><b>${esc(l.name)}</b>${l.optional ? " (optional)" : ""}: ${esc(l.reason)}</li>`).join("");
   let labelBanner = "";
-  if (d.checkLabels.length && profile.coeliac) {
+  if (profile.coeliac && labels.some((l) => NOTE_ABOUT.gluten.test(l.reason))) {
     labelBanner = `<div class="banner danger" role="alert"><strong>⚠ Coeliac check: read these labels before cooking</strong>
       These ingredients often contain gluten or are cross-contaminated, depending on the brand. Only use ones labelled gluten-free.<ul>${labelList}</ul></div>`;
-  } else if (d.checkLabels.length) {
+  } else if (labels.length) {
     labelBanner = `<div class="banner"><strong>Check labels</strong>These can vary by brand:<ul>${labelList}</ul></div>`;
   }
   const fitBanner = fit.ok ? "" : `<div class="banner danger"><strong>Doesn't suit your profile</strong>${esc(fit.reasons.join(", "))}.</div>`;
@@ -60,8 +83,7 @@ export function renderRecipe({ app, view, route }) {
     r.goodForLeftovers && "Good leftovers", r.lunchbox && "Lunchbox"].filter(Boolean);
 
   const photoUrl = r.photo ? safeUrl(r.photo.url) : "";
-  const src = r.source;
-  const srcUrl = src ? safeUrl(src.url) : "";
+  const estimates = estimateNote(r);
   const origin = [r.origin && r.origin.toLowerCase() !== c.label.toLowerCase() ? r.origin : "", r.nativeName].filter(Boolean);
 
   view.innerHTML = `
@@ -71,17 +93,19 @@ export function renderRecipe({ app, view, route }) {
         <div class="emoji" aria-hidden="true">${c.emoji}</div>
         <h2>${esc(r.name)}</h2>
         ${origin.length ? `<div class="origin">${esc(origin.join(" · "))}</div>` : ""}
-        <p>${esc(r.description)}</p>
+        ${r.description ? `<p>${esc(words(r.description))}</p>` : ""}
         <div class="badges">${dietBadges}</div>
       </div>
     </section>
     ${variantLinks ? `<div class="variants">${variantLinks}</div>` : ""}
     ${fitBanner}${labelBanner}${clashBanner}
     <div class="facts">
-      <div class="fact"><b>${minutes(d.totalMins)}</b><span>${r.prepMins} prep · ${r.cookMins} cook</span></div>
+      <div class="fact"><b>${r.timesEstimated ? "≈" : ""}${minutes(d.totalMins)}</b><span>${minutes(r.prepMins)} prep<br>${r.cookMins ? `${minutes(r.cookMins)} cook` : "no cooking"}</span></div>
       <div class="fact"><b>≈${d.perPortion.kcal}</b><span>kcal per portion</span></div>
       <div class="fact"><b>${d.ingredientCount}</b><span>ingredients</span></div>
     </div>
+    ${d.waitMins ? `<div class="banner plan"><strong>Plan ahead: ${r.timesEstimated ? "about " : ""}${minutes(d.waitMins)} of waiting</strong>For example soaking, marinating, rising or chilling, on top of the time above.</div>` : ""}
+    ${estimates ? `<p class="small muted">${estimates}</p>` : ""}
 
     <div class="row"><h2>Ingredients</h2>
       <div class="stepper" aria-label="Servings">
@@ -92,10 +116,11 @@ export function renderRecipe({ app, view, route }) {
     </div>
     <ul class="ingredients" id="ings"></ul>
     ${r.quantitiesEstimated ? `<div class="banner"><strong>Amounts worked out from ratios</strong>The original recipe gives proportions rather than amounts, so these quantities were calculated for the servings shown. Check they look right before you shop.</div>` : ""}
+    ${r.amountsEstimated ? `<div class="banner"><strong>Some amounts are approximate</strong>The original recipe doesn't give an amount for everything, so the missing ones were filled in with typical amounts.</div>` : ""}
     <p class="small muted">Salt, pepper, oil and water count as staples, so they aren't included in the ingredient count.</p>
 
     <h2>Method</h2>
-    <ol class="steps" id="steps">${r.steps ? r.steps.map((s) => `<li>${esc(s)}</li>`).join("") : `<li class="muted">Loading the method…</li>`}</ol>
+    <ol class="steps" id="steps">${r.steps ? r.steps.map((s) => `<li>${esc(words(s))}</li>`).join("") : `<li class="muted">Loading the method…</li>`}</ol>
 
     <h2>Details</h2>
     <dl class="kv">
@@ -112,13 +137,13 @@ export function renderRecipe({ app, view, route }) {
       <dt>Per portion</dt><dd>≈${d.perPortion.kcal} kcal · ${d.perPortion.protein} g protein · ${d.perPortion.carbs} g carbs · ${d.perPortion.fat} g fat · ${d.perPortion.fibre} g fibre</dd>
     </dl>
     <p class="small muted">Nutrition is an estimate worked out from the ingredients (optional extras not included). Always check packaging for allergens.</p>
-    ${src ? `<p class="credit small muted">Adapted from ${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener">${esc(src.name)}</a>` : esc(src.name)}${src.author && src.author !== src.name ? ` (${esc(src.author)})` : ""}, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">${esc(src.licence || "CC BY-SA 4.0")}</a>. Amounts, diet tags and nutrition were worked out by this app${r.id.match(/-(gf|nf|gfnf)$/) ? ", and the gluten-/nut-free swaps were made by this app" : ""}.</p>` : ""}
+    ${creditLine(r)}
     ${photoUrl ? `<p class="credit small muted">Photo: ${esc(r.photo.credit || "unknown author")}, ${esc(r.photo.licence)}${r.photo.via ? `, via ${esc(r.photo.via)}` : ""}.</p>` : ""}`;
 
   if (!r.steps) {
     stepsFor(r).then((steps) => {
       const el = $("#steps", view);
-      if (el) el.innerHTML = steps.map((s) => `<li>${esc(s)}</li>`).join("") || `<li class="muted">No method found.</li>`;
+      if (el) el.innerHTML = steps.map((s) => `<li>${esc(words(s))}</li>`).join("") || `<li class="muted">No method found.</li>`;
     }).catch(() => {
       const el = $("#steps", view);
       if (el) el.innerHTML = `<li class="muted">Couldn't load the method. Check your connection and try again.</li>`;
@@ -131,7 +156,7 @@ export function renderRecipe({ app, view, route }) {
     $("#ings", view).innerHTML = r.ingredients.map((l) => {
       const ing = ingById[l.id];
       const qty = l.qty == null ? (ing?.staple ? "to taste" : "") : formatQty(l.qty * scale, l.unit);
-      return `<li><span class="qty">${esc(qty)}</span><span>${esc(ing?.name || l.id)}${l.optional ? `<span class="opt">optional</span>` : ""}${l.note ? `<br><span class="note">${esc(l.note)}</span>` : ""}</span></li>`;
+      return `<li><span class="qty">${esc(qty)}</span><span>${esc(ing?.name || l.id)}${l.optional ? `<span class="opt">optional</span>` : ""}${l.note ? `<br><span class="note">${esc(words(l.note))}</span>` : ""}</span></li>`;
     }).join("");
   }
   $("#less", view).addEventListener("click", () => { if (servings > 1) { servings--; drawIngredients(); } });

@@ -1,0 +1,579 @@
+# Grams per spoon, cup, piece, packet and so on, one ingredient per line:
+#
+#   id | units added to the app's ingredient list | units only used while importing
+#
+# "each=-" removes a unit. Don't list a spoon weight that a hand-made ingredient in ingredients.json
+# already has: load_ingredients() takes the listed ones off before converting the older sources. A cup is the American 240 ml one. The app has its own
+# defaults (tsp 5, tbsp 15, slice 25, bunch 25, handful 30...), so a unit is only
+# listed where the default is well out. "each" is one piece as recipes mean it;
+# "each=no" means one piece can't be guessed ("1 butter").
+# ---------------------------------------------------------------- fruit and vegetables
+onion | tbsp=10 tsp=3 | cup=150 slice=10
+red-onion | tbsp=10 tsp=3 | cup=150 slice=10
+spring-onion | tbsp=6 tsp=2 | cup=70 bunch=100
+garlic | tbsp=10 tsp=3 | cup=136 slice=1
+ginger | | cup=100 each=15 slice=3
+galangal | tbsp=8 tsp=3 | cup=100 each=15 slice=3
+carrot | tbsp=8 | cup=125 slice=5 bunch=450 tin=250
+celery | tbsp=7 | cup=105 bunch=500 slice=5
+leek | | cup=90 slice=8 bunch=500
+potato | | cup=150 slice=15 tin=340
+baby-potatoes | | cup=150
+sweet-potato | | cup=135 slice=25 tin=400
+red-pepper | tbsp=9 tsp=3 | cup=145 slice=8
+green-pepper | tbsp=9 tsp=3 | cup=145 slice=8 tin=110
+courgette | | cup=125 slice=8
+aubergine | | cup=85 slice=25
+tomato | tbsp=11 | cup=180 slice=15
+cherry-tomatoes | | cup=150 pack=250 handful=60
+mushrooms | tbsp=5 | cup=75 pack=225 tin=180 handful=40
+spinach | | cup=30 bunch=250 pack=250 leaf=5 each=5 tin=250
+broccoli | | cup=80 bunch=450 pack=300
+cauliflower | | cup=105 pack=400
+green-beans | | cup=110 tin=220 each=6 pack=300
+beansprouts | | cup=100 pack=300 tin=200
+cucumber | | cup=120 slice=6
+little-gem | | cup=45 leaf=10 pack=200
+lettuce-mixed | | cup=30 leaf=8 pack=120
+lemon | | slice=8 cup=210
+lime | | slice=6 cup=210
+apple | | cup=120 slice=15
+banana | | cup=150 slice=5
+mango | | cup=165 slice=25 tin=250
+avocado | | cup=150 slice=15
+red-chilli | tbsp=9 tsp=3 | cup=140 tin=110
+green-chilli | tbsp=9 tsp=3 | cup=140 tin=110
+scotch-bonnet | tbsp=9 tsp=3 | cup=140
+coriander | tbsp=3 tsp=1 sprig=1 each=- | cup=20 leaf=0.2
+parsley | tbsp=3 tsp=1 sprig=1 each=- | cup=50 leaf=0.2
+basil | tbsp=3 tsp=1 sprig=2 | cup=24 leaf=0.5
+mint | tbsp=3 tsp=1 sprig=1 | cup=30 leaf=0.2
+dill | tbsp=2 tsp=0.7 sprig=1 | cup=12
+chives | tsp=1 bunch=25 | cup=48 each=0.3
+garlic-chives | tbsp=3 tsp=1 bunch=100 | cup=48
+chervil | tbsp=2 tsp=0.7 | cup=20
+tarragon | tbsp=2 tsp=0.7 | cup=20
+fresh-oregano | tbsp=3 tsp=1 | cup=30
+marjoram | tbsp=2 tsp=0.6 | cup=30
+epazote | tbsp=3 tsp=1 | cup=30 leaf=0.5
+lovage | tbsp=3 tsp=1 | cup=30
+celery-leaves | tbsp=3 tsp=1 | cup=30
+thyme | tbsp=2.5 tsp=0.8 | cup=40
+rosemary | tbsp=2 tsp=0.7 | cup=30
+sage | tbsp=2 tsp=0.7 | cup=30 leaf=0.5
+curry-leaves | tbsp=1.5 | cup=15 leaf=0.2
+fenugreek-leaves | tbsp=1.5 tsp=0.5 | cup=25
+lemongrass | tbsp=5 tsp=1.7 | cup=65 slice=1
+shallot | tbsp=10 tsp=3 | cup=150 slice=5
+white-cabbage | | cup=85 slice=40 leaf=25 pack=300
+red-cabbage | | cup=85 slice=40 leaf=25 pack=300
+chinese-cabbage | | cup=75 leaf=30
+pak-choi | | cup=70 bunch=250 leaf=15
+kale | | cup=45 bunch=200 leaf=15 pack=200
+swiss-chard | | cup=40 bunch=250 leaf=25
+mustard-greens | | cup=50 bunch=250 leaf=15
+watercress | | cup=34 bunch=85 pack=85
+rocket | | cup=20 bunch=80 pack=80
+asparagus | | cup=130 bunch=250 tin=250
+brussels-sprouts | | cup=90 each=20
+butternut-squash | | cup=135 slice=60
+beetroot | | cup=135 slice=15 bunch=450 tin=250
+parsnip | | cup=130
+turnip | | cup=130
+celeriac | | cup=155
+radish | | cup=115 slice=5
+red-radish | | cup=115 bunch=200 slice=2
+daikon | cm=25 | cup=115 slice=10
+fennel | | cup=90
+okra | | cup=100 each=12 tin=250 pack=300
+cassava | | cup=200
+taro | | cup=140 slice=30
+plantain | | cup=150 slice=15
+jerusalem-artichoke | | cup=150 each=60
+corn-cob | | cup=155
+artichoke | | cup=170 tin=240 pack=240
+sugar-snap | | cup=90 each=3 pack=200
+broad-beans | | cup=150 tin=240 pack=400
+banana-leaves | | leaf=50
+pears | | cup=150 slice=15 tin=240
+orange | | cup=180 slice=15
+grapefruit | | cup=230
+berries | | cup=145 pack=300
+strawberries | | cup=150 pack=400
+raspberries | | cup=125 each=4 pack=170
+blueberries | | cup=150 each=1.5 pack=150
+blackberries | | cup=145 each=5 pack=150
+cherries | | cup=150 tin=240 pack=300
+cranberries | tbsp=7 | cup=100 pack=340
+gooseberries | | cup=150
+redcurrants | | cup=110 pack=200
+peaches | | cup=155 slice=20 tin=250
+passionfruit | tbsp=15 | cup=235
+kiwi | | cup=180 slice=10
+watermelon | | cup=152 slice=280 each=4500
+melon | | cup=160 slice=100
+pomegranate-seeds | tbsp=10 | cup=170 each=150
+tomatillos | | cup=135 tin=300
+coleslaw | | cup=120
+baby-corn | | cup=150 tin=200
+chicory-endive | | cup=50 leaf=8
+bitter-melon | | cup=95 tin=280
+bottle-gourd | | cup=115
+jicama | | cup=130
+kohlrabi | | cup=135
+lotus-root | | cup=100 slice=10
+plums | | cup=165
+apricots | | cup=155 tin=240
+grapes | | cup=150 bunch=500
+rhubarb | | cup=120
+figs | | cup=160
+papaya | | cup=145
+green-papaya | | cup=100
+lychee | | cup=190 tin=250
+guava | | cup=165
+breadfruit | | cup=220
+persimmon | | cup=200
+mixed-fruit | | cup=150 tin=250
+hummus | | cup=245
+guacamole | | cup=230
+bamboo-shoots | | cup=130 tin=140
+water-chestnuts | | cup=125 each=12 slice=3
+banana-blossom | | each=300 tin=300
+nopales | | cup=120
+# ---------------------------------------------------------------- frozen
+peas-frozen | tbsp=9 | cup=145 pack=450 tin=250
+mixed-berries | | cup=145 pack=400
+edamame | | cup=155 pack=400
+mixed-veg | | cup=140 pack=450 tin=400
+ice-cream | | cup=135
+frozen-chips | | cup=80 pack=900
+mixed-seafood | | cup=150 pack=400
+veggie-mince | | cup=100 pack=340
+# ---------------------------------------------------------------- tins, dry goods
+sweetcorn | tbsp=10 each=250 | cup=155 pack=450
+spaghetti | | cup=100 pack=450
+gf-spaghetti | | cup=100 pack=400
+dried-pasta | | cup=100 pack=450 handful=50
+gf-pasta | | cup=100 pack=400 handful=50
+arborio-rice | tbsp=12 | cup=200
+short-grain-rice | tbsp=12 | cup=200
+basmati-rice | tbsp=12 | cup=185
+jasmine-rice | tbsp=12 | cup=185
+long-grain-rice | tbsp=12 | cup=185
+brown-rice | tbsp=12 | cup=190
+glutinous-rice | tbsp=12 | cup=190
+wild-rice | tbsp=10 | cup=160
+cooked-rice | tbsp=10 | cup=165
+quinoa | tbsp=11 | cup=175
+rice-noodles | | cup=60 pack=250 bunch=100
+egg-noodles | | cup=50 pack=250
+soba | | cup=60 pack=250 bunch=100
+glass-noodles | | cup=60 pack=100 bunch=50
+vermicelli-wheat | | cup=80 pack=200
+gnocchi | | cup=150 pack=500
+gf-gnocchi | | cup=150 pack=500
+lasagne-sheets | | pack=250 slice=20
+gf-lasagne | | pack=250 slice=20
+dumpling-wrappers | | pack=300
+porridge-oats | tbsp=6 tsp=2 | cup=90
+gf-oats | tbsp=6 tsp=2 | cup=90
+plain-flour | tsp=3 | cup=125
+gf-flour | tsp=3 | cup=125
+strong-flour | tsp=3 | cup=128
+rye-flour | | cup=110
+wholemeal-flour | | cup=128
+self-raising-flour | tsp=3 | cup=125
+gf-self-raising | tsp=3 | cup=125
+buckwheat-flour | tsp=3 | cup=120
+gram-flour | tsp=3 | cup=110
+rice-flour | tsp=3 | cup=155
+glutinous-rice-flour | tsp=3 | cup=155
+potato-starch | | cup=160
+teff-flour | tbsp=9 tsp=3 | cup=150
+sorghum-flour | tbsp=8 tsp=2.7 | cup=125
+millet-flour | tbsp=8 tsp=2.7 | cup=120
+quinoa-flour | tbsp=7 tsp=2.3 | cup=112
+cassava-flour | tsp=3 | cup=130
+coconut-flour | tsp=2.3 | cup=112
+masa-harina | tbsp=8 tsp=2.7 | cup=115
+cornflour | | cup=125
+semolina | tbsp=10 tsp=3.5 | cup=165
+polenta | tbsp=10 tsp=3.3 | cup=155
+masarepa | tbsp=9 tsp=3 | cup=140
+wheat-gluten | tsp=3 | cup=120
+wheat-germ | tsp=2 | cup=100
+oat-flour-gf | tbsp=7 | cup=100
+instant-mash | tbsp=4 | cup=55 pack=100
+breadcrumbs | tsp=2.7 | cup=108
+gf-breadcrumbs | tbsp=8 tsp=2.7 | cup=108
+crispy-onions | tsp=2.3 | cup=55
+baking-powder | tbsp=12 | cup=220 pack=15
+bicarb | tbsp=14 | cup=220 pack=5
+cream-of-tartar | tbsp=9 |
+yeast | tbsp=9 | cup=150 pack=7 each=7
+xanthan-gum | tbsp=9 |
+gelatine | tbsp=9 tsp=3 | pack=7 slice=2 leaf=2
+agar | tbsp=6 | pack=7
+pectin | tsp=3.3 | pack=50
+sugar | | cup=200 each=4
+vanilla-sugar | | cup=200 pack=8 each=8
+brown-sugar | | cup=210
+icing-sugar | tsp=2.7 | cup=120
+palm-sugar | tsp=4 | cup=190 each=40
+sweetener | | cup=50 pack=1
+honey | | cup=340 each=no
+maple-syrup | | cup=320
+golden-syrup | tsp=7 | cup=330
+jam | tsp=7 | cup=320 pack=340
+lemon-curd | tsp=6 | cup=290
+condensed-milk | tbsp=19 tsp=6 | cup=305
+dulce-de-leche | tbsp=19 tsp=6 | cup=300 tin=397
+evaporated-milk | | cup=250
+milk-powder | tbsp=7 tsp=2.4 | cup=100
+apple-sauce | | cup=245
+red-lentils | tbsp=12 | cup=190
+lentils-brown | tbsp=12 | cup=190
+yellow-split-peas | tbsp=12 tsp=4 | cup=200
+mung-beans | tbsp=12 | cup=205
+adzuki-beans | tbsp=12 | cup=195
+soybeans | tbsp=11 | cup=185
+chickpeas | tbsp=10 | cup=165
+black-beans | tbsp=11 | cup=172
+kidney-beans | tbsp=11 | cup=177
+pinto-beans | tbsp=11 | cup=171
+white-beans | tin=240 tbsp=11 | cup=180
+black-eyed-peas | tin=240 tbsp=10 | cup=170
+baked-beans | | cup=255
+refried-beans | | cup=245
+chilli-beans | | cup=250
+lupini-beans | | cup=165
+dried-chickpeas | | cup=200
+dried-black-beans | | cup=190
+dried-kidney-beans | | cup=185
+dried-white-beans | | cup=195
+dried-pinto-beans | | cup=190
+dried-black-eyed-peas | | cup=170
+dried-broad-beans | | cup=150
+bambara-flour | tsp=3 | cup=130
+soya-mince | | cup=90
+hominy | | cup=165
+chopped-tomatoes | | cup=245 pack=400
+tomato-puree | | cup=260 tin=170 pack=140
+tomato-passata | | tin=400 pack=500
+pumpkin-puree | | cup=245
+pie-filling | | cup=260
+sun-dried-tomatoes | | cup=55
+roasted-red-peppers | | cup=140 tin=300 pack=300
+pickled-peppers | tbsp=9 | cup=130
+pickled-jalapenos | tbsp=9 tsp=3 | cup=130 slice=2 each=15 tin=110
+pickled-beetroot | | cup=170 each=40 slice=15
+pickled-ginger | tbsp=10 tsp=3 | cup=130
+pickled-mustard | tbsp=10 | cup=130 pack=200
+gherkins | tbsp=10 tsp=3 | cup=150 slice=3
+sauerkraut | tbsp=10 | cup=140 tin=400 pack=400
+olives | tbsp=8 | cup=135 tin=160 slice=1
+capers | | cup=130
+pineapple | | cup=165 each=500 slice=40
+jackfruit | | cup=165
+dates | | cup=150
+raisins | tbsp=9 tsp=3 | cup=150 pack=40 each=0.5
+dried-fruit | tbsp=8 | cup=130
+dried-apricots | | cup=130
+prunes | | cup=170
+dried-figs | | cup=150
+barberries | tbsp=7 | cup=110
+glace-cherries | tbsp=12 | cup=200
+mixed-peel | tbsp=9 | cup=150
+crystallised-ginger | tsp=4 | cup=160
+walnuts | each=4 tsp=2.5 | cup=110
+pecans | tbsp=7 | cup=110
+almonds | tbsp=8 tsp=2.7 | cup=140
+hazelnuts | tbsp=8 | cup=135
+pistachios | tbsp=8 | cup=123
+cashews | | cup=135 each=1.5
+peanuts | | cup=145 each=1
+pine-nuts | tsp=3 | cup=135
+chestnuts | | cup=145 tin=240
+mixed-nuts | | cup=130
+ground-almonds | | cup=100
+sunflower-seeds | tsp=3 | cup=140
+pumpkin-seeds | tsp=3 | cup=130
+mixed-seeds | tsp=3 | cup=140
+sesame-seeds | | cup=145
+chia-flax | tsp=3.3 | cup=160
+egusi | tbsp=8 | cup=130
+coconut | tsp=2 | cup=85 pack=200
+fresh-coconut | tbsp=5 | cup=85
+coconut-cream | | pack=200
+peanut-butter | tsp=5.3 | cup=260 pack=340
+sunflower-butter | tsp=5.3 | cup=260
+tahini | | cup=240
+choc-nut-spread | tsp=6 | cup=295
+marzipan | tbsp=15 | cup=230 pack=200
+lard | tsp=4.3 | cup=205
+animal-fat | tsp=4.3 | cup=205
+shortening | | cup=200 each=no
+ghee | | cup=210
+suet | | cup=120
+coconut-oil | | cup=215
+cocoa | tsp=2.4 | cup=90
+dark-chocolate | tbsp=11 | cup=170 each=10 pack=100
+milk-chocolate | | cup=170 pack=100
+white-chocolate | each=5 | cup=170 pack=100
+drinking-chocolate | tsp=3.3 | cup=120 pack=28
+chocolate-sauce | tsp=6 | cup=300
+caramel-sauce | tsp=7 | cup=320
+icing | | cup=290 tin=450
+marshmallows | | cup=50 pack=280
+sweets | tsp=4 | cup=190 pack=150
+unsafe-sweets | tbsp=12 | cup=180 pack=150
+jelly-cubes | | pack=85
+instant-pudding | tbsp=10 | cup=170 pack=96
+custard-powder | tsp=3 | cup=130 pack=75
+tapioca-pearls | tsp=3.3 | cup=160
+protein-powder | | cup=100
+nutritional-yeast | tsp=1.7 | cup=70
+malt-extract | tbsp=20 tsp=7 | cup=320
+baking-mix | tbsp=8 | cup=120 pack=430
+gf-baking-mix | tbsp=8 | cup=120 tin=400 pack=430
+granola | tbsp=7 | cup=110
+malted-cereal | | cup=40
+gf-cereal | | cup=40
+cornflakes | handful=15 | cup=30
+flaked-rice | | cup=30
+popcorn | | cup=8 pack=85
+crisps | handful=20 | cup=25 pack=150
+potato-crisps | | cup=25 each=2 pack=150
+tortilla-chips | | cup=30 each=2 pack=200
+pretzels | | cup=45 pack=200
+gf-pretzels | | cup=45 pack=200
+crackers | tbsp=6 | cup=90 pack=110
+gf-crackers | tbsp=6 | cup=90 pack=110
+biscuits | tbsp=7 | cup=100 pack=200
+gf-biscuits | tbsp=7 | cup=100 pack=200
+stuffing | tbsp=5 | cup=60 pack=170
+gf-stuffing | tbsp=5 | cup=60 pack=170
+cream-soup | tbsp=15 | cup=245
+gf-soup | tbsp=15 | cup=245
+soup-mix | tsp=3 | pack=40
+stock-cubes-gf | |
+tinned-tuna | | cup=150
+tinned-lentils | | cup=195
+anchovies | tbsp=12 tsp=4 | tin=30 pack=30
+bonito-flakes | tbsp=1 tsp=0.3 handful=5 | cup=10 pack=5
+dried-mushrooms | tbsp=2 | cup=30 each=3 pack=25 handful=15
+dried-shrimp | | cup=90 each=1
+vine-leaves | | leaf=3 tin=200
+nori | | pack=25 slice=3
+kinako | tbsp=6 |
+red-bean-paste | tbsp=19 | cup=300 tin=400
+sourdough-starter | | cup=240
+barley | tbsp=12 | cup=190
+farro | tbsp=11 | cup=180
+buckwheat | tbsp=11 | cup=170
+millet | tbsp=12 | cup=190
+bulgur | tbsp=9 | cup=150
+couscous | tbsp=11 | cup=175
+corn-tortillas | | pack=300 cup=60
+smoking-wood | | cup=100 handful=50
+# ---------------------------------------------------------------- dairy, eggs, tofu
+tofu | | cup=250 each=280 pack=350 slice=25
+silken-tofu | | cup=250 each=300 pack=300
+fermented-black-beans | tbsp=10 tsp=3.5 | cup=160
+fermented-tofu | tbsp=17 each=15 | cup=270
+bean-sauce | tbsp=18 | cup=280
+tofu-puffs | each=10 | cup=60 pack=100 slice=10
+tempeh | | cup=166 each=225 pack=225 slice=20
+flavoured-tofu | | cup=140 pack=160 each=160
+eggs | tbsp=15 | cup=243
+egg-whites | tbsp=15 | cup=243
+egg-yolks | tbsp=15 | cup=243
+butter | | cup=227 slice=10 pack=250 each=no
+margarine | tsp=5 | cup=225 pack=250 each=no
+cheddar | tbsp=7 tsp=2.5 | cup=113 slice=25 each=25 pack=200 handful=30
+semi-hard-cheese | tbsp=7 | cup=113 each=25 pack=200
+gruyere | tbsp=7 | cup=110 slice=25 each=25
+mozzarella | tbsp=7 | cup=113 slice=25 pack=225
+parmesan | tsp=2 | cup=95
+veg-hard-cheese | tsp=2 | cup=95
+pecorino | tsp=2 | cup=95
+feta | tbsp=9 | cup=150 pack=200 slice=30 each=200
+goats-cheese | tbsp=10 | cup=130 slice=20 each=100 pack=125
+blue-cheese | tbsp=9 | cup=130
+cotija | tbsp=8 | cup=120
+paneer | tbsp=10 | cup=150 slice=25 pack=225 each=225
+halloumi | | cup=120 slice=25 pack=225 each=225
+brie-camembert | | cup=144 slice=25
+cream-cheese | | cup=230 pack=225
+mascarpone | | cup=230 pack=250
+ricotta | | cup=245 pack=250
+cottage-cheese | tbsp=14 | cup=220
+cottage-cheese-tub | | cup=225 pack=300
+khoya | tbsp=14 | cup=230
+greek-yogurt | tsp=5 | cup=250 pack=150
+natural-yogurt | tsp=5 | cup=245 pack=150
+soured-cream | | cup=230 pack=300
+creme-fraiche | | cup=240 pack=200
+white-sauce | | cup=250
+gf-white-sauce | | cup=250
+tzatziki | | cup=240
+puff-pastry | | each=250 pack=320 slice=250
+shortcrust-pastry | | each=230 pack=320 slice=230
+gf-pastry | | each=230 pack=320 slice=230
+filo-pastry | | pack=270 slice=20
+pizza-dough | | pack=450
+filled-pasta | | cup=110 pack=250
+# ---------------------------------------------------------------- meat and fish
+beef-mince | | cup=225 each=113
+pork-mince | | cup=225 each=113
+lamb-mince | | cup=225 each=113
+chicken-mince | | cup=225 each=113
+turkey-mince | | cup=225 each=113
+chicken-breast | | cup=140 slice=40
+chicken-thighs | | cup=140
+turkey | | cup=140 slice=25 each=no
+beef-steak | | cup=140 slice=40
+braising-beef | | cup=140 slice=60
+pork-shoulder | | cup=140 slice=60
+pork-loin | | cup=140 slice=60
+pork-belly | | cup=140 slice=40
+pork-ribs | | each=120
+lamb | | cup=140 slice=60
+veal | | cup=140 slice=60
+venison | | cup=140
+duck | | cup=140
+beef-offal | | cup=140 each=no
+bacon | | cup=110 each=25 tbsp=7 pack=250
+ham | | cup=140 each=25 pack=120
+cured-ham | | cup=100 each=15 pack=80
+salami | | cup=130 each=8 pack=100
+mortadella | | cup=130 each=15
+chorizo | | cup=140 each=60 slice=5 pack=225
+sausages | | cup=140 pack=400 slice=8
+gf-sausages | | cup=140 pack=400 slice=8
+chinese-sausage | | cup=140 pack=250
+black-pudding | | each=230 slice=30
+corned-beef | | cup=140
+meatballs | | cup=140 pack=350
+pork-fat | tbsp=13 | cup=200 slice=20
+salmon | | cup=140 tin=170 slice=60 pack=120
+smoked-salmon | | cup=135 pack=100
+white-fish | | cup=140 tin=145 slice=60 pack=400
+smoked-haddock | | cup=140 each=200
+tuna-steak | | cup=140 each=150
+mackerel | | cup=140 tin=110
+salt-cod | | cup=130
+fish-roe | tbsp=16 tsp=5 | cup=250
+crab | | cup=135 tin=120 each=250
+crab-sticks | | cup=140 pack=250
+king-prawns | each=15 | cup=145 pack=300
+mussels | | cup=150 tin=100
+clams | | cup=150 tin=180
+scallops | | cup=180
+oysters | | cup=240 tin=100
+squid | | cup=150
+crayfish-tails | | cup=145
+snails | | cup=180 tin=125
+stockfish | | cup=60
+lobster | | cup=145
+fish-cake | | cup=140 each=80 pack=250 slice=8
+# ---------------------------------------------------------------- bread
+bread | | cup=40 pack=600
+gf-bread | | cup=40 each=60 pack=400
+brioche | | cup=40 slice=35 pack=400
+baguette | | cup=40
+rye-bread | | cup=40 each=60 pack=500
+flatbread | | cup=40 pack=300
+gf-flatbread | | cup=40 pack=240
+tortilla-wraps | | cup=60 pack=370
+cornbread | | cup=110
+sponge-cake | | cup=60 pack=300
+gf-sponge | | cup=60 pack=300
+# ---------------------------------------------------------------- sauces, spices
+ketchup | tsp=6 | cup=270
+brown-sauce | tsp=6 | cup=270
+bbq-sauce | tsp=6 | cup=280 tin=400
+mayonnaise | tsp=5 | cup=230
+salsa | | cup=245 tin=300 pack=300
+pasta-sauce | | cup=250 pack=500
+enchilada-sauce | | cup=245
+sweet-chilli-sauce | tsp=6 | cup=280
+chutney | tsp=6 | cup=290
+kimchi | tbsp=10 | cup=150
+gochujang | tsp=6 | cup=280
+gf-gochujang | tsp=6 | cup=280
+miso | tsp=6 | cup=275
+sofrito | | cup=240
+tamarind | | cup=270 pack=200 each=10
+salt | tbsp=18 | cup=290 each=no
+black-pepper | tbsp=6 each=0.05 | cup=100
+white-pepper | tbsp=6 | cup=110 each=0.05
+paprika | tbsp=7 |
+smoked-paprika | tbsp=7 |
+chilli-powder | tbsp=7.5 | cup=120
+mild-chilli-powder | tbsp=7.5 | cup=120
+chilli-flakes | tbsp=5 | cup=85
+dried-chillies | tbsp=5 tsp=1.7 | cup=40 pack=50
+ground-cumin | tbsp=6 |
+ground-coriander | tbsp=6 |
+cumin-seeds | tbsp=6 |
+coriander-seeds | tbsp=5 |
+fennel-seeds | tbsp=6 |
+turmeric | tbsp=9 | cup=135
+cinnamon | tbsp=8 | each=no
+ground-ginger | tbsp=5.5 |
+allspice | tbsp=6 |
+nutmeg | tbsp=7 |
+cloves | tbsp=6.5 |
+cardamom | tbsp=6 |
+garam-masala | tbsp=6 |
+five-spice | tbsp=6 |
+ras-el-hanout | tbsp=6 |
+sichuan-pepper | tbsp=5 |
+sumac | tbsp=9 |
+chaat-masala | tbsp=9 |
+amchur | tbsp=6 |
+dried-oregano | tbsp=3 | cup=45
+mixed-herbs | tbsp=3 | cup=45 pack=8
+garlic-granules | tbsp=9 | cup=150
+onion-powder | tbsp=7 |
+celery-seed | tbsp=6.5 |
+mustard-seeds | tbsp=10 |
+nigella-seeds | tbsp=8 |
+fenugreek-seeds | tbsp=11 |
+panch-phoron | tbsp=8 |
+shichimi | tbsp=6 |
+juniper | tbsp=5 tsp=1.7 |
+spice-blend | | cup=110 pack=30
+curry-powder | | cup=100 pack=30
+suya-spice | | pack=30
+saffron | | each=0.03 pack=0.4
+bay-leaf | | leaf=0.2
+kaffir-lime-leaves | | leaf=0.5 cup=20
+pandan | | leaf=2
+rose-petals | tbsp=1 tsp=0.3 |
+msg | tbsp=12 |
+liquid-smoke | |
+vanilla | | pack=4
+food-colour | | each=0.5
+dijon-mustard | | cup=250
+horseradish | tsp=5 | cup=240 each=100
+matcha | tbsp=6 |
+coffee | tbsp=5 | cup=80
+# ---------------------------------------------------------------- foods split off from broader ones
+tapioca-starch | | cup=125
+black-treacle | | cup=330
+urad-dal | | cup=200
+chana-dal | | cup=200
+toor-dal | | cup=200
+moong-dal | | cup=200
+kombu | | cup=30 slice=5
+wakame | | cup=20
+swede | | cup=140 slice=25
+chicken-livers | | cup=225
+red-pepper-paste | | cup=280
+garlic-sauce | | cup=220
+fresh-turmeric | | cup=100 each=15 slice=2
+shrimp-paste | | cup=250
+octopus | | cup=150
+corn-husks | | leaf=5

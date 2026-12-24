@@ -1,0 +1,43 @@
+# Where well-known dishes come from, for imported recipes whose page doesn't say.
+# <category word from COUNTRY in import_wikibooks.py>: recipe name; recipe name; ...
+# Read by place_recipe() in import_wikibooks.py. Names must match the page title (without the version number).
+united states: Booyah (Chicken Vegetable Stew); Ambrosia Fruit Salad; Amish Friendship Bread; Banana Split; Banana Cream Pie; Biscuits; Rich Biscuits; Biscuit Mix for Backpacking; Buckeyes; Boston Baked Beans; Cheeseburgers; Chess Pie; Chicken Bog; Chicken Bog (Grand Strand); Chicken à la King; Chocolate Crinkles; Cinnamon Rolls; Cola Cake; Corn Muffins; Corn Sticks; Cornmeal Fried Morels; Cranberry Walnut Fudge; Cream Cheese Wontons; Dirt Pudding; Deviled Eggs; Dole Pineapple Upside-Down Cake; Dynamite Shrimp; Edible Cookie Dough; Fast Food French Fries; Fool's Gold Loaf; Fried Green Tomatoes with Tomato and Cheese; Gooey Butter Cake; Green Eggs and Ham; Hamburger Stoup; Hash Browns; Hermits; Home Fries; Homestyle Fried Potatoes; Hot Wings; Hot Fudge Sauce; Ice Cream Sandwich; Kettle Corn; Lemon Impossible Pie; Macaroni Salad; Mascarpone Mac 'n Cheese; Stovetop Mac n' Cheese; Meatless Sloppy Joes; Milk Toast; Mini English Muffin Pizzas; Modern Reuben Sandwich; Monterey Jack Chicken Breasts; Peanut Butter Sandwich; Pecan Blondies; Pimento Cheese Spread; Pineapple Upside-Down Cake in a Skillet; Quick and Delicious Pineapple Upside-Down Cake; Pumpkin Loaves; Pumpkin Muffins; S'mores; Campfire S'mores; Salmon Cakes; San Francisco Sourdough Bread; Scalloped Oysters; Snickerdoodles; Snickerdoodles (Boston Globe); Snickerdoodles (Idaho Daily Statesman); Spinach Artichoke Dip; Strawberry Shortcake; Sugar Pie; Sunglow Motel-Cafe Pickle Pie; Sweet Potato Crisp; Sweet Southern Chicken Salad; Tuna Glop; Tuna Salad; Turkey Wrap; Wacky Cake; Zucchini Bread; Chocolate Zucchini Cake; Apple Crisp; Banana Nut Muffins; Banana Pecan Bread; Banana Bread; Chocolate and Banana Bread; Glazed Sweet Potatoes; Fried Apple Pies; Honey Taffy; Molasses Taffy; Marshmallow Rice Squares; Microwave Peanut Brittle; Kettle Chips; Potato Chips; Potato Skins; Slow Cooker Baby Back Ribs; Spicy Roast Brisket; Steak Melts; Fried Bacon and Egg Sandwich (Homemade Egg McMuffin); Not Quite Eggs Benedict; Cream of Mushroom Soup; Breakfast Waffles; Breakfast Waffles (Gluten-Free); Potatoes Excaloped; Strawberry Pie; Strawberry Cream Pie; Traditional Pound Cake; Lemon Pound Cake; Popcorn; Egg Roll in a Bowl; Easy Wedding Soup; Classic Pot Roast; Crispy Fish Sandwich; Fish Sticks; Gingersnaps; Lumberjacks; Molasses-Glazed Pork Chops; Prime Rib Dinner; Roast Beef Round with Au Jus; Vegan Gingerbread Cake; Apple Stuffing; Apple Streusel Muffins; Blueberry Muffin; Blueberry Muffins; Bran Muffins; Bread Pudding with Bourbon Sauce; Cinnamon rolls; Hickory Smoked Chicken Breasts; Hickory Smoked Pork Chops; Lemon Italian Ice; Strawberry Italian Ice; Honey Lime Chicken Wings; Honey Garlic Chicken; Bison Loaf; Tangy Lemon Battered Fried Chicken; Breaded Potato Wedges; French Toast; Chicken Tenders Airfried; Buttermilk Biscuits; Brown Butter Biscuits; Brown Butter Cinnamon Sugar Biscuits; Butter Biscuits; Herb Biscuits; Whole Wheat Waffles; Oatmeal Banana Waffle; Thin Waffles; Fried Eggs
+canadian: Pea Soup (Québécois Style); Pâté Chinois (Quebec Style Shepherd’s Pie); Grands-pères au sirop d'érable (Maple Dumplings); Maple Butter Tart
+british: Shepherd's Pie; Angels on Horseback (Bacon-wrapped Oysters); Carrot and Coriander Soup; Custard Creams; Eve's Pudding (Hartshorne); Hot Cross Bun; Lancashire Parkin; Lemon Curd; Lemon Drizzle Cake; Sticky Toffee Pudding (with dates); Sticky Toffee Pudding (without dates); Plum Pudding; Batter Pudding; Bread Pudding; Rhubarb and Custard Bread Pudding; Crispy Roast Potatoes; Roast Potatoes; Ginger Biscuits; Liver and Onions; Venison Pie; Raspberry Ripple Cake; Flapjacks; Fairy Cakes; Aubergine and Onion Vegetable Pie; Easy Christmas Fruit Cake; Breakfast Wrap; Oaties; English Muffins; Chocolate Marmalade Layer Cake; Biscuit Cake; Onion jam
+irish: Irish Fruit Cake
+scottish: Oat Porridge
+french: Potato and Leek Soup; Potato Leek Soup; Bête Noire (Flourless Chocolate Cake); Crème Pâtissière; Duck à l'Orange; Eclairs; Cream Puff; Madeleines; Potato Gratin; Potato purée; Puff Pastry; Shortcrust pastry; Steak au Poivre (Pepper Steak); Tapenade; Onion Confit; Nutella Crepes; Cognac Beef Stew; Marly Sponge; Baked Brie in Puff Pastry; Lavacake; Yogurt cake; Tofu Chocolate Mousse
+italian: Ancient Roman Pancakes (Ova Sfongia Ex Lacte); Spinach and Ricotta Lasagna; Asparagus Frittata; Balsamic Steak and Brie Paninis; Steak, Bacon, and Gruyere Paninis; Stracciatella soup; Spinach Calzones; Pan-fried Ravioli; Tortellini in Sweet Potato Sauce; New World Affogato; Cheesy Chicken Pasta; Pollo Del Fungo (Chicken with Mushrooms); Sautéed Broccoli Rabe with Garlic and Olive Oil; Cheesy Meatballs with Tomato Sauce; Pork Tenderloin with Asparagus and Prosciutto; Ciabatta; Italian Meringue; Roman Soup; Garlic Toast
+swiss: Fribourg Omelet; Swiss Meringue
+german: Semmelknoedel (Bavarian Bread Dumplings); Pretzels (Soft); Hilda Rolls; Seitan Bratwurst; Müsli
+portuguese: Lemon Custard Pastry Cups (Pastel de Nada)
+polish: Śląsko Modro Kapusta (Red Cabbage with Onion and Bacon); Beet and Cabbage Stew
+bulgarian: White Bean Soup (Bob Chorba)
+greek: Yuvarlak (Greek Meatballs); Cinnamon-braised Chicken (Kotopoulo Kapama)
+jewish: Bouballe (Sweetened Matzo Meal Omelette); Carrot Kugel; Potato Kugel; Challah; Charoset (Ashkenazi); Sweet Charoset; Latkes; Rugelach; Passover Apple Cake; Passover Carrot Almond Cake; Passover Hazelnut Chocolate Loaf; Passover Hazelnut Loaf Cake; Passover Orange Walnut Cake; No-Bake Matsa Cake; Chraime (Sephardic Fish and Vegetable Casserole)
+indian: Indian Lentils and Pasta; Chickpea Flour Dessert (Mysore Pak); Chocolate Sandesh; Deep Fried Urad and Rice Flour Dough Balls (Murukku); Hyderabadi Haleem (Ground Meat and Wheat); Kele Ka Halwa (Fried Bananas in Milk); Naan (Yeasted); Steamed Basmati Rice; Exotic Ginger Cumin Chicken; Chickpea Omelette; Simple Ayurvedic Sprout Salad
+iranian: Kuku Sabzi with Potato Slices
+lebanese: Eggplant and Tahini (Moutabbal); Kibbeh; Zalabiyeh (Sweet Fritters); Fattoush
+middle eastern: Tabouleh; Za'atar Chicken Bulghur Bowls; Lamb Shawarma; Shitha; Saj Bread; Dolma (Stuffed Grape Leaves); Lamb Kofta; Middle Eastern Lamb Kabobs
+yemeni: Khubz Muluwah (Yemenite Layered Flatbread); Fried Pita Bread with Eggs
+central asian: Pilaf
+indonesian: Bubur Ketan Hitam (Sweet Black Rice with Coconut Milk)
+malaysian: Rojak (Salad with Sweet Chile Sauce); Chilli Crab; Pineapple Tarts
+thai: Mango Coconut Sticky Rice; Pineapple Fried Rice
+chinese: Salted Fish Fried Rice; Sesame Shrimp Toast; Vegetable Spring Roll; Duck Fried Rice; Chicken Fried Rice; Mushroom Fried Rice; Spicy Fried Rice; Gin Fried Rice; Stir-Fried Shrimp with Broccoli; Beef Stir-Fry; Steak and Pepper Stir-Fry; Hakka-Style Meatballs; Sesame Noodle Salad
+caribbean: Soup Joumou (Haitian Beef and Squash Soup); Cassava Pone; Spicy Plantain Chips
+puerto rican: Tostones (Fried Plantains)
+salvadoran: Curtido (Spicy Cabbage Slaw)
+venezuelan: Coconut Cream Filled Cake with Meringue (Bienmesabe)
+uruguayan: Ensalada Rusa (Uruguayan Potato Salad); Faina (Chickpea Flatbread); Spinach Pie (Pascualina)
+central american: Gallo Pinto (Costa Rican Rice and Beans)
+south american: Sopaipillas (Latin American Fried Dough); Estofado de Pollo (Chicken Stew); Coquitos (Coconut Macaroons)
+mexican: Tres Leches Cake; Tortillas with Spicy Chocolate Sauce
+african: Soso (Coconut Rice); Cocoyam Fufu
+tunisian: Tunisian Tajine (laidback version); Shakshuka; Tajine Maadnous
+moroccan: Chicken Tagine with Lemon and Olives; Mofletta (Maghrebi Pancake)
+australian: Anzac Biscuits; Damper; Pavlova; Pufftaloons; Rice Bubble Cake; Vegemite Sandwich; Rocky Road Confectionery; Rissoles; Sticky Date Pudding
+new zealand: Colonial Goose
+spanish: Carquinyoli (Catalan Almond Cookies); Polvorones (Spanish Shortbread)
+austrian: Linzer Torte Bar Cookies
+dominican: Dominican Spaghetti

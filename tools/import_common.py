@@ -48,17 +48,80 @@ def _phrases(text):
     return [p.strip() for p in text.split(",") if p.strip()]
 
 
+def ingredient_from_row(cols, where, problems):
+    """One 10-column table row (see ingredient_master_new.txt) -> an ingredient."""
+    iid, name, _, flags, allergens, aisle, storage, nut, units, label = cols
+    flags = [f for f in flags.replace(" ", "").split(",") if f]
+    allergens = [a for a in allergens.replace(" ", "").split(",") if a]
+    bad = [f for f in flags if f not in VALID_FLAGS] + [a for a in allergens if a not in VALID_ALLERGENS]
+    if bad:
+        problems.append(f"{where}: bad flags/allergens {bad}")
+    if ("gluten" in flags) != ("gluten" in allergens):
+        problems.append(f"{where}: gluten flag and allergen disagree")
+    kcal, p, c, f, fib = [float(x) for x in nut.split()]
+    ing = {"id": iid, "name": name, "flags": flags, "allergens": allergens,
+           "aisle": AISLES[aisle], "storage": STORAGE[storage],
+           "per100g": {"kcal": kcal, "protein": p, "carbs": c, "fat": f, "fibre": fib}}
+    if units:
+        ing["units"] = {u.split("=")[0]: float(u.split("=")[1]) for u in units.split(",")}
+    if label:
+        ing["checkLabel"] = LABELS[label]
+    ing["new"] = True
+    return ing
+
+
+def load_weights():
+    """tools/weights.txt -> {id: (units added to the app's list, units used only while importing)}.
+    A value of None means "take this unit away" / "can't be guessed"."""
+    out = {}
+    path = TOOLS / "weights.txt"
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        iid, *cols = [c.strip() for c in line.split("|")]
+        if len(cols) != 2 or iid in out:
+            raise SystemExit(f"weights.txt line {n}: {'listed twice' if iid in out else 'needs 3 columns'}: {iid}")
+        pairs = [dict(p.split("=") for p in c.split()) for c in cols]
+        out[iid] = tuple({k: None if v in ("-", "no") else float(v) for k, v in d.items()} for d in pairs)
+    return out
+
+
+WEIGHTS = load_weights()
+
+
+PIECES = {"each", "sprig", "leaf", "tin"}
+
+
+def add_weights(ing, only=None):
+    """Put the app-side units from weights.txt on an ingredient."""
+    extra = {k: v for k, v in WEIGHTS.get(ing["id"], ({}, {}))[0].items() if only is None or k in only}
+    if extra:
+        units = {**(ing.get("units") or {}), **extra}
+        ing["units"] = {k: int(v) if v == int(v) else v for k, v in units.items() if v is not None}
+    return ing
+
+
+def table_ids(path):
+    """The ids of the ingredients defined in one of the ingredient tables."""
+    return {l.split("|")[0].strip() for l in path.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.startswith(("#", "+"))}
+
+
 def load_ingredients():
     """Existing ingredients.json plus the new master list. Returns
     (ingredients list, phrase->id dict, problems)."""
     problems = []
-    master_lines = (TOOLS / "ingredient_master_new.txt").read_text(encoding="utf-8").splitlines()
-    master_ids = {l.split("|")[0].strip() for l in master_lines if l.strip() and not l.startswith("#")}
-    # ingredients.json already holds the master entries after a previous run;
-    # they're rebuilt from the master list, so only the hand-made ones are kept.
+    # ingredients.json already holds the table entries after a previous run;
+    # they're rebuilt from the tables, so only the hand-made ones are kept.
+    master_ids = table_ids(TOOLS / "ingredient_master_new.txt") | table_ids(TOOLS / "ingredient_extra.txt")
     existing = [i for i in json.loads((ROOT / "data" / "ingredients.json").read_text(encoding="utf-8"))
                 if i["id"] not in master_ids]
     by_id = {i["id"]: i for i in existing}
+    for i in existing:      # the spoon weights an earlier run added are put back by load_extra()
+        for u in set(i.get("units") or {}) & set(WEIGHTS.get(i["id"], ({}, {}))[0]) - PIECES:
+            del i["units"][u]
+        if not i.get("units"):
+            i.pop("units", None)
     order = [i["id"] for i in existing]
     phrase_to_id = {}
 
@@ -86,33 +149,24 @@ def load_ingredients():
         if len(cols) != 10:
             problems.append(f"master_new line {n}: {len(cols)} columns")
             continue
-        iid, name, phrases, flags, allergens, aisle, storage, nut, units, label = cols
+        iid, phrases = cols[0], cols[2]
         if iid in by_id:
             problems.append(f"master_new line {n}: duplicate id {iid}")
             continue
-        flags = [f for f in flags.replace(" ", "").split(",") if f]
-        allergens = [a for a in allergens.replace(" ", "").split(",") if a]
-        bad = [f for f in flags if f not in VALID_FLAGS] + [a for a in allergens if a not in VALID_ALLERGENS]
-        if bad:
-            problems.append(f"master_new line {n}: bad flags/allergens {bad}")
-        if ("gluten" in flags) != ("gluten" in allergens):
-            problems.append(f"master_new line {n}: gluten flag and allergen disagree")
-        kcal, p, c, f, fib = [float(x) for x in nut.split()]
-        ing = {"id": iid, "name": name, "flags": flags, "allergens": allergens,
-               "aisle": AISLES[aisle], "storage": STORAGE[storage],
-               "per100g": {"kcal": kcal, "protein": p, "carbs": c, "fat": f, "fibre": fib}}
-        if units:
-            ing["units"] = {u.split("=")[0]: float(u.split("=")[1]) for u in units.split(",")}
-        if label:
-            ing["checkLabel"] = LABELS[label]
-        ing["new"] = True
+        ing = ingredient_from_row(cols, f"master_new line {n}", problems)
         by_id[iid] = ing
         order.append(iid)
         for ph in _phrases(phrases):
             add_phrase(ph, iid, f"master_new line {n}")
     for i in by_id.values():   # an ingredient's own name always matches it
         phrase_to_id.setdefault(norm(i["name"]), i["id"])
-    return [by_id[i] for i in order], phrase_to_id, problems
+    # Only the piece weights for now. ForkRecipe's amounts are proportions, and turning them into
+    # spoons with the exact spice weights would double the spices the catalogue was reviewed with.
+    # load_extra() adds the rest once those recipes are converted.
+    return [add_weights(by_id[i], PIECES) for i in order], phrase_to_id, problems
+
+
+TAKEN_AWAY = re.compile(r"\b(?:removed|discarded|from an?)\b", re.I)      # "pin bones removed", "egg yolk, from a large egg"
 
 
 class Matcher:
@@ -184,10 +238,11 @@ class Matcher:
         listed item can't be matched."""
         text = re.sub(r"\([^)]*\)", " ", raw)
         parts = [p for p in re.split(r"[,;+]| & ", text) if p.strip()]
+        choice = any(re.match(r"\s*or\b", p) for p in parts[1:])        # "goose fat, duck fat, or oil": one of them will do
         ids = []
         for part in parts:
             key = norm(part)
-            if not key:
+            if not key or ids and (choice or TAKEN_AWAY.search(part)):
                 continue
             # Unmatched parts are usually prep notes ("crushed whole", "bone-in").
             ids += [g for g in self.match_key(key) if g not in ids]
@@ -300,6 +355,31 @@ LIQUIDS = {"water", "milk", "double-cream", "soy-sauce", "dark-soy", "tamari", "
            "gf-oyster-sauce", "worcestershire-sauce", "rose-water", "vanilla", "kecap-manis", "gf-kecap-manis"}
 
 
+ONLY_FRYING = re.compile(r"(?:^|(?<=;) *)(?:(?:oil|vegetable oil|sunflower oil) )?for (?:deep[- ]|shallow[- ]|pan[- ])?frying *(?:$|;)", re.I)
+
+
+# Signs in the method that a lot of fat is there to cook in. Without them it's eaten: the oil in a carrot cake, the ghee in a baklava.
+IN_FAT = re.compile(r"\b(?:deep|shallow)[- ]?fr|\bhot (?:oil|fat|lard|ghee)\b|\b(?:cm|centimet(?:re|er)s?|inch(?:es)?) (?:deep )?of (?:the )?(?:oil|fat|lard)|\bconfit|\bsubmerge|"
+                    r"\b(?:oil|fat|lard|ghee|dripping) (?:to|at|is at|reaches|registers) (?:about |around )?\d{3}|\bin (?:its|their) (?:own )?(?:rendered )?fat\b", re.I)
+FRIED = re.compile(r"(?<!stir[- ])\bfr(?:y|ies|ied|ying)\b(?! pan)", re.I)
+
+
+def cooked_in_fat(ing_id, steps):
+    text = " ".join(steps)
+    return bool(IN_FAT.search(text) or ing_id.endswith("oil") and FRIED.search(text))
+
+
+def frying_note(note, steps=()):
+    """What a line says about its frying oil, once: "for frying; for frying (only some is absorbed)" says it twice."""
+    rest = ONLY_FRYING.sub("", note or "").strip("; ")
+    slow = re.search(r"\bconfit|\bsubmerge", " ".join(steps), re.I) and not re.search(r"\bfr(?:y|ying)\b(?! pan)", " ".join(steps), re.I)
+    return "; ".join(x for x in (rest, f"for {'cooking in' if slow else 'frying'} (only some is absorbed)") if x)
+
+
+# Counted, not weighed or spooned: 4 bay leaves, 2 cinnamon sticks.
+BY_NUMBER = {"bay-leaf", "star-anise", "cinnamon-stick", "kaffir-lime-leaves", "turmeric-leaf", "kombu", "corn-husks"}
+
+
 def tidy_grams(g, ing):
     """Turn a gram amount into a friendly (qty, unit): pieces for countable
     things, spoons for small amounts, ml for liquids, grams otherwise."""
@@ -309,6 +389,10 @@ def tidy_grams(g, ing):
             n = g / units.get("tbsp", 15)
             return (nice_number(n), "tbsp") if n >= 1 else (max(0.25, round(g / units.get("tsp", 5) * 4) / 4), "tsp")
         return nice_number(g), "ml"
+    if "clove" in units and g < 150:              # 25 g garlic is 5 cloves, not half a bulb
+        return max(0.5, round(g / units["clove"]) or 0.5), "clove"
+    if ing["id"] in BY_NUMBER and "each" in units:
+        return max(1, round(g / units["each"])), "each"
     for u in ("each", "clove"):
         if u in units and units[u] >= 5 and ing["aisle"] in ("fruit-veg", "dairy-eggs"):
             n = g / units[u]
@@ -328,6 +412,8 @@ STOCK_CUBES = {"gf-veg-stock", "gf-chicken-stock", "gf-beef-stock"}
 
 def stock_line(qty_ml):
     """Liquid stock becomes cubes: 1 cube makes 500 ml."""
+    if qty_ml and qty_ml < 200:         # half a cube in so little water would be far too salty
+        return 0.5, f"dissolve half a cube in 250 ml boiling water and use {max(5, int(round(qty_ml / 5) * 5))} ml of it"
     cubes = max(0.5, math.ceil((qty_ml or 500) / 250) / 2)
     return cubes, f"made up to {int(round((qty_ml or 500) / 50) * 50)} ml with boiling water"
 
@@ -356,7 +442,7 @@ def diet_facts(recipe, ing_by_id):
         flags |= set(ing["flags"])
         allergens |= set(ing["allergens"])
     gf = "gluten" not in flags and "gluten" not in allergens
-    nf = not ({"peanuts", "nuts"} & allergens) and "pine-nut" not in flags
+    nf = not ({"peanuts", "nuts", "lupin"} & allergens) and "pine-nut" not in flags     # lupin can set off a peanut allergy
     veg = not ({"meat", "pork", "fish", "shellfish", "animal-rennet", "gelatin"} & flags)
     return {"gf": gf, "nf": nf, "vegetarian": veg,
             "vegan": veg and not ({"dairy", "egg", "honey"} & flags)}
@@ -418,17 +504,32 @@ def infer_tools(text):
     return tools or ["hob"]
 
 
-HOT = {"red-chilli": 1, "scotch-bonnet": 2, "dried-chillies": 1, "chilli-powder": 1, "chilli-flakes": 1,
-       "sriracha": 1, "chilli-oil": 1, "gochujang": 1, "gf-gochujang": 1, "harissa": 1, "doubanjiang": 1,
-       "thai-red-paste": 1, "thai-green-paste": 1, "chipotle-adobo": 1, "jerk-seasoning": 1}
+# How hot a gram of each is, counting one ordinary fresh chilli (15 g) as 1.
+HEAT = {"red-chilli": .067, "green-chilli": .067, "scotch-bonnet": .3, "dried-chillies": .2, "chilli-powder": .3, "mild-chilli-powder": .06, "chilli-flakes": .4,
+        "sriracha": .05, "chilli-oil": .045, "gochujang": .025, "gf-gochujang": .025, "harissa": .04, "doubanjiang": .035, "thai-red-paste": .04,
+        "thai-green-paste": .04, "chipotle-adobo": .07, "jerk-seasoning": .13, "shito": .05, "laksa-paste": .03, "suya-spice": .1, "pickled-jalapenos": .033}
 
 
-def guess_spice(ids):
-    return min(3, sum(HOT.get(i, 0) for i in set(ids)))
+def spice_level(lines, servings, ing_by_id):
+    """0 none, 1 mild, 2 medium, 3 hot, from how much chilli there is in a portion."""
+    heat = [(grams_for(l.get("qty"), l.get("unit"), ing_by_id[l["id"]]) or 0) * HEAT[l["id"]]
+            * (.4 if l["id"] == "scotch-bonnet" and re.search(r"\bwhole\b|pierced|pricked", l.get("note", ""), re.I)
+               else .6 if re.search(r"seeds? removed|\b(?:de)?seeded\b|\bmild", l.get("note", ""), re.I) else 1)
+            for l in lines if l["id"] in HEAT]
+    each = sum(heat) / max(servings, 1)
+    return 0 if not heat else 1 if each < .5 else 2 if each < 1.3 else 3
+
+
+def mild_chilli(recipe):
+    """American "chili powder" is a mild blend that goes in by the tablespoon; ours is hot unless the name says otherwise."""
+    if recipe["cuisine"] in ("american", "mexican", "international"):
+        for l in recipe["ingredients"]:
+            if l["id"] == "chilli-powder" and not re.search(r"cayenne|\bhot\b|kashmiri|\bred\b|chipotle|gochugaru|tien tsin", l.get("note", ""), re.I):
+                l["id"] = "mild-chilli-powder"
 
 
 PRICEY = {"beef-steak", "lamb", "duck", "veal", "lobster", "crab", "scallops", "oysters", "king-prawns",
-          "salmon", "tuna-steak", "foie-gras", "cured-ham", "mussels", "clams", "squid", "pine-nuts"}
+          "salmon", "tuna-steak", "foie-gras", "cured-ham", "mussels", "clams", "squid", "octopus", "pine-nuts"}
 
 
 def guess_cost(ids, ing_by_id):
@@ -456,17 +557,19 @@ def name_key(s):
 
 # ------------------------------------------------------------------ gluten-free / nut-free versions
 
-# offending id -> (replacement id, [(regex in step text, replacement text)])
+# offending id -> (replacement id, [(regex in step text, replacement text)], optional note for the new line)
+_BARE_FLOUR = r"(?<!gluten-free )(?<!self-raising )(?<!corn )(?<!rice )\b(plain |all.purpose |wheat |white )?flour\b"
+NOT_PASTA = r"(?![- ](?:cooking )?(?:water|sauce|machine|maker|roller|attachment|bowls?|pot|pan|dish)\b)"      # "pasta water", "pasta machine"
 GF_SWAPS = {
     "soy-sauce": ("tamari", [(r"\b(light |regular )?soy sauce\b", "tamari"), (r"\bshoyu\b", "tamari")]),
     "dark-soy": ("tamari", [(r"\bdark soy( sauce)?\b", "tamari"), (r"\bsoy sauce\b", "tamari")]),
     "spaghetti": ("gf-spaghetti", [(r"\b(spaghetti|linguine|bucatini|tonnarelli)\b", r"gluten-free \1")]),
-    "dried-pasta": ("gf-pasta", [(r"\bpasta\b", "gluten-free pasta")]),
+    "dried-pasta": ("gf-pasta", [(rf"\bpasta\b{NOT_PASTA}", "gluten-free pasta")]),
     "plain-flour": ("gf-flour", [(r"\b(plain |all.purpose |wheat )?flour\b", "gluten-free flour")]),
     "breadcrumbs": ("gf-breadcrumbs", [(r"\b(panko )?breadcrumbs\b", "gluten-free breadcrumbs"), (r"\bpanko\b", "gluten-free breadcrumbs")]),
     "bread": ("gf-bread", [(r"\bbread\b", "gluten-free bread")]),
     "baguette": ("gf-bread", [(r"\bbaguette\b", "gluten-free bread")]),
-    "tortilla-wraps": ("corn-tortillas", [(r"\b(flour )?tortillas?\b", "corn tortillas")]),
+    "tortilla-wraps": ("corn-tortillas", [(r"\b(?:flour(?:ed)? |wheat |white |whole[- ]?wheat |wholemeal )?tortillas?(?: wraps?)?\b", "corn tortillas")]),
     "egg-noodles": ("rice-noodles", [(r"\b(egg |wheat |ramen |udon )?noodles\b", "rice noodles")]),
     "soba": ("rice-noodles", [(r"\bsoba( noodles)?\b", "rice noodles")]),
     "vermicelli-wheat": ("rice-noodles", [(r"\bvermicelli\b", "rice vermicelli")]),
@@ -479,6 +582,9 @@ GF_SWAPS = {
     "kecap-manis": ("gf-kecap-manis", [(r"\bkecap manis\b", "gluten-free kecap manis"), (r"\bsweet soy sauce\b", "gluten-free sweet soy sauce")]),
     "gochujang": ("gf-gochujang", [(r"\bgochujang\b", "gluten-free gochujang")]),
     "doenjang": ("miso", [(r"\bdoenjang\b", "gluten-free miso")]),
+    # Bought doubanjiang and bean sauce are made with wheat; miso is the same kind of fermented paste.
+    "bean-sauce": ("miso", [(r"\b(?:sweet |yellow |ground |brown )*(?:soy ?)?bean (?:sauce|paste)\b(?: \([^)]*\))?|\btian ?mian ?jiang\b", "miso")]),
+    "doubanjiang": ("miso", [(r"(?<!sweet )(?<!yellow )(?<!ground )(?<!brown )\b(?:pixian |sichuan |spicy |fermented |red |hot |chill?i |broad )*(?:bean (?:paste|sauce)|doubanjiang|toban ?d?jan)\b(?: \([^)]*\))?", "miso and chilli flakes")]),
     "black-vinegar": ("rice-vinegar", [(r"\b(chinkiang |chinese )?black (rice )?vinegar\b", "rice vinegar")]),
     "shaoxing": ("dry-sherry", [(r"\bshaoxing( rice)?( wine)?\b", "dry sherry"), (r"\brice wine\b", "dry sherry")]),
     "beer": ("gf-beer", [(r"\b(dark |pale )?(beer|ale|lager|stout)\b", "gluten-free beer")]),
@@ -492,6 +598,30 @@ GF_SWAPS = {
     "porridge-oats": ("gf-oats", [(r"\b(rolled |porridge )?oats\b", "gluten-free oats")]),
     "worcestershire-sauce": ("tamari", [(r"\bworcestershire( sauce)?\b", "tamari")]),
     "fish-cake": (None, []),
+    # used by the ordinary-text sources
+    "self-raising-flour": ("gf-self-raising", [(r"\bself[- ]rai?s?ing flour\b", "gluten-free self-raising flour"), (_BARE_FLOUR, "gluten-free flour")]),
+    "wholemeal-flour": ("gf-flour", [(r"\b(whole[- ]?(wheat|meal|grain)|graham|spelt|atta) (pastry )?flour\b", "gluten-free flour"), (_BARE_FLOUR, "gluten-free flour")]),
+    "brioche": ("gf-bread", [(r"(?<!gluten-free )\b(brioche |burger |hamburger |hot dog |sandwich |soft |kaiser |potato )?(buns?|rolls?)\b", r"gluten-free \2"), (r"(?<!gluten-free )\bbrioche\b(?! ?buns?)", "gluten-free bread")]),
+    "flatbread": ("gf-flatbread", [(r"(?<!gluten-free )\b(pitt?a breads?|pitt?as?|naans?( breads?)?|flat ?breads?|lavash|rotis?|chapatis?)\b", "gluten-free flatbread")]),
+    # cured and ready to eat, like the sausage it stands in for: a raw one wouldn't cook through in a quick stir-fry
+    "chinese-sausage": ("salami", [(r"\b(chinese sausages?|lap (cheong|xuong|chong))\b", "salami"), (r"\bsausages?\b", "salami")], "ready to eat, instead of Chinese sausage"),
+    "crispy-onions": ("onion", [(r"\b(crisp(y|ed)? )?(french[- ])?fried (onions?|shallots?)\b|\bcrispy (onions?|shallots?)\b", "crisp-fried onions")],
+                      "thinly sliced and fried until crisp (bought crispy onions usually contain wheat)"),
+    "crackers": ("gf-crackers", [(r"(?<!gluten-free )\b(cream |ritz |soda |saltine |butter )?crackers?\b|(?<!gluten-free )\bsaltines?\b", "gluten-free crackers")]),
+    "pretzels": ("gf-pretzels", [(r"(?<!gluten-free )\bpretzels?\b", "gluten-free pretzels")]),
+    "stuffing": ("gf-stuffing", [(r"(?<!gluten-free )\bstuffing( mix)?\b", "gluten-free stuffing")]),
+    "baking-mix": ("gf-baking-mix", [(r"\b(bisquick|(biscuit|baking|pancake|cake|cornbread|muffin) mix)\b", "gluten-free baking mix")]),
+    "sponge-cake": ("gf-sponge", [(r"\b(sponge|pound|angel food) cake\b", "gluten-free sponge cake")]),
+    "sponge-fingers": ("gf-sponge-fingers", [(r"\b(ladyfingers?|lady fingers?|savoiardi|sponge fingers?|boudoirs?)( biscuits)?\b", "gluten-free sponge fingers")]),
+    "cornbread": ("gf-bread", [(r"\bcorn ?bread\b", "gluten-free bread")]),
+    "white-sauce": ("gf-white-sauce", [(r"\b(white|b[eé]chamel|alfredo|cheese) sauce\b", r"gluten-free \1 sauce")]),
+    "cream-soup": ("gf-soup", [(r"\bcream of (\w+(?: \w+)?) soup\b", r"gluten-free cream of \1 soup")]),
+    "teriyaki-sauce": ("gf-teriyaki", [(r"(?<!gluten-free )\bteriyaki sauce\b", "gluten-free teriyaki sauce")]),
+    "brown-sauce": ("ketchup", [(r"\b(steak|brown|hp|a\.?1\.?) sauce\b", "ketchup")]),
+    "enchilada-sauce": ("salsa", [(r"\benchilada sauce\b", "tomato salsa")]),
+    "suet": ("butter", [(r"\bsuet\b", "butter")], "frozen, then coarsely grated (shredded suet from a packet is coated in wheat flour)"),
+    "oat-milk": ("soya-milk", [(r"\boat milk\b", "soya milk")]),
+    "malted-cereal": ("gf-cereal", [(r"(?<!gluten-free )\b(corn ?flakes|rice krispies|(?:crisped|puffed|crispy) rice(?: cereal)?|cereal)\b", r"gluten-free \1")]),
 }
 NF_SWAPS = {
     "walnuts": ("pumpkin-seeds", [(r"\bwalnuts?\b", "pumpkin seeds")]),
@@ -507,24 +637,93 @@ NF_SWAPS = {
     "almond-milk": ("soya-milk", [(r"\balmond milk\b", "soya milk")]),
     "mahlab": (None, []),   # dropped
     "peanut-oil": ("vegetable-oil", [(r"\b(groundnut|peanut) oil\b", "vegetable oil")]),
+    # used by the ordinary-text sources
+    "mixed-nuts": ("pumpkin-seeds", [(r"\b((chopped|mixed|toasted|ground|crushed) )*nuts\b", "pumpkin seeds")]),
+    "nut-oil": ("olive-oil", [(r"\b(walnut|hazelnut|almond) oil\b", "olive oil")]),
+    "almond-extract": ("vanilla", [(r"\balmond (extract|essence|flavou?ring)\b", "vanilla extract")]),
+    "suya-spice": ("spice-blend", [(r"\b(suya (spice|pepper|mix)( mix)?|yaji)\b", "spice mix")],
+                   "home-made: ground ginger, paprika, cayenne, garlic and onion powder (bought suya spice contains peanuts)"),
 }
-NO_CONVERT = {"strong-flour", "semolina", "flatbread", "rye-bread", "brioche", "filo-pastry", "dumpling-wrappers",
-              "curry-roux", "tonkatsu-sauce", "ponzu", "doubanjiang", "ground-almonds", "chestnuts",
-              "pistachios-major", "cornflakes"}
+NO_CONVERT = {"strong-flour", "semolina", "rye-bread", "filo-pastry", "dumpling-wrappers",
+              "curry-roux", "tonkatsu-sauce", "ponzu", "fermented-black-beans", "fermented-tofu", "ground-almonds", "chestnuts",
+              "pistachios-major", "cornflakes", "sourdough-starter", "bors", "uk-black-pudding", "meatballs", "crab-sticks", "rye-flour",
+              "wheat-gluten", "wheat-germ", "yeast-extract", "malt-extract", "granola", "sev", "amaretti", "pizza-dough", "filled-pasta",
+              "bambara-flour", "flavoured-tofu", "marzipan", "choc-nut-spread", "pesto", "romesco", "ogbono", "soup-mix", "mole-paste",
+              "laksa-paste", "marinade", "shichimi", "unsafe-sweets", "nut-liqueur", "lupini-beans", "mortadella", "kama-flour"}
+FLOURS = {"plain-flour", "strong-flour", "wholemeal-flour", "self-raising-flour", "rye-flour"}
+# What a swap needs besides the one ingredient: (ingredient, teaspoons for each tablespoon swapped, note).
+WITH_IT = {"doubanjiang": ("chilli-flakes", .5, "with the miso, instead of chilli bean paste"), "bean-sauce": ("sugar", 1, "with the miso, instead of sweet bean sauce")}
 NUT_GARNISH_MAX_SHARE = 0.25   # nuts above this share of the dish are the dish; don't swap
 
 
 def offending(line, ing):
     gl = "gluten" in ing["flags"] or "gluten" in ing["allergens"]
-    nt = bool({"nuts", "peanuts"} & set(ing["allergens"])) or "pine-nut" in ing["flags"]
+    nt = bool({"nuts", "peanuts", "lupin"} & set(ing["allergens"])) or "pine-nut" in ing["flags"]
     return gl, nt
 
 
-def make_free_version(recipe, ing_by_id):
+# "Flour" as a verb: "grease and flour the tin", "flour your hands and the board".
+FLOUR_VERB = r"\b(lightly |generously |well |then )?flour ((?:the|your|an?|each|both|two|it|them)\b(?! (?:little|bit|few|touch|tablespoons?|teaspoons?|cups?|second|third|time))(?: (?!(?:and|or|then|lightly|generously|well|with|until|before|so|to)\b)[^\s.,;:]+){0,6}(?: and (?:the|your) \w+(?= and\b|[.,;]))?)( lightly| generously| well)?(?= and\b| or\b| then\b| before\b| so\b| to\b|[.,;:)]|$)"
+
+
+def dust_with(m, text, flour="flour"):
+    """A FLOUR_VERB match with the flour as a noun: "grease and dust the tin with flour"."""
+    if re.search(r"(of|the|more|some|remaining|plain|rice|corn|all|half|with|in|add|into|sifted|free|together) $", text[:m.start()], re.I):
+        return m.group(0)                          # "sift the flour, the salt...": a noun already
+    how, what = (m.group(1) or m.group(3) or "").strip().lower(), m.group(2)
+    new = f"dust {what} well with {flour}" if how == "well" else f"{how + ' ' if how else ''}dust {what} with {flour}"
+    return new[0].upper() + new[1:] if m.group(0)[0].isupper() else new
+
+
+XANTHAN = "helps a gluten-free bake hold together; leave it out if your flour already contains it"
+DOUGH_TIP = " Gluten-free dough won't turn stretchy, so knead it only until smooth"
+ROLLED = re.compile(r"\broll(?:ed|ing)?\b[^.;]{0,40}\b(?:out|thin\w*|mm|cm|inch|millimet\w+|centimet\w+|rounds?|sheet)\b(?![^.]{0,80}\bmachine\b)|\brolling pin\b", re.I)
+# Doughs that only work because of gluten: stretched by hand, pulled into noodles, or folded with butter into layers.
+NEEDS_GLUTEN = re.compile(r"\bstretch(?:ed|ing)?\b[^.;]{0,90}\b(?:by hand|translucent|thinly as possible|cloth|onto itself|see[- ]through|strands)\b|\bletter fold\b|\bwindowpane\b", re.I)
+# What a recipe says about gluten makes no sense once there is none.
+GLUTEN_TALK = [(r" develops gluten(?:,? which|,? and)\b", ""), (r"\bgives the gluten a moment to relax so the dough\b", "lets the dough rest so it"),
+               (r"\blet the gluten relax\b", "let the flour soak up the liquid"), (r"; as the gluten develops it tightens, smooths,? and springs back", ", but it turns smooth as you go"),
+               (r" and relaxes the gluten so the dough will roll thin without snapping back", " so the dough will roll out without cracking"),
+               (r"\bthe second function (?:gluten-free )?flour serves after structural gluten — it acts\b", "it acts"), (r"\bgluten development is the enemy\b", "over-mixing is the enemy"),
+               (r" and the gluten relax, giving the batter elasticity without toughness", ""),
+               (r"\b(?:very |slightly )?elastic and smooth\b|\bsmooth,? (?:and )?(?:very |slightly )?elastic\b(?!,)", "smooth"), (r"\bsmooth, elastic, and\b", "smooth and"),
+               (r"\b(soft|cohesive) and (?:very |slightly )?(?:elastic|stretchy)\b", r"\1"), (r"\buntil (?:very |slightly )?elastic\b|\bto elasticity\b", "until smooth")]
+
+
+def without_gluten(s):
+    for rx, rep in GLUTEN_TALK:
+        s = re.sub(rx, rep, s, flags=re.I)
+    return s
+
+
+# Parts of a line's note that describe the food that was swapped out, by the food that takes its place:
+# "light" soy sauce, "Chinkiang" vinegar, "Guinness will do", "sliced" almonds that are now sunflower seeds.
+_SEED = r"halv|whole|slice|sliver|flak|blanch|peel|skin|shell|piece|kernel|\braw\b|salted|broken|about \d|coarsely-|finely-|almond|nuts?\b|pecan|pistachio|filbert|macadamia|\bor\b|such as|e\.g"
+NOT_ITS_NOTE = {
+    "tamari": r"^(?:(?:light|dark|premium|superior|sweet|thick|thin|chinese|japanese|mushroom|naturally brewed|salted|regular|all-?purpose) ?)*(?:soya?(?: sauce)?)?$",
+    "rice-vinegar": r"vinegar|chinkiang|zhenjiang|black|chinese", "miso": r"bean|sauce|paste|sichuan|sweet|tian|pixian|toban|yellow|brown|black|ferment|spicy", "dry-sherry": r"wine|\bred\b|white|shao|chinese|cooking",
+    "rice-noodles": r"noodle|wheat|\begg|ramen|soba|udon|mein|vermicelli|fresh|cooked|chinese|japanese", "quinoa": r"bulg|couscous|wheat|cracked|\bfine\b|medium|coarse|whole|quick|instant|dzavar",
+    "brown-rice": r"farro|barley|wheat|spelt|emmer|freekeh|kernel|whole|pearl|grain", "corn-tortillas": r"^(?:(?:flour|wheat|whole[- ]?wheat|wholemeal|white|soft|tortillas?|wraps?) ?)+$",
+    "sunflower-seeds": _SEED, "pumpkin-seeds": _SEED, "mixed-seeds": _SEED, "gf-beer": r"guinness|will do|brand|lager|stout|\bale\b", "vanilla": r"almond|essence|extract",
+    "gf-flour": r"^(?:(?:all-?purpose|plain|bleached|unbleached|white|maida|bread|strong|cake|pastry|wheat|whole[- ]?wheat|wholemeal|unsifted|enriched|or|and) ?)*(?:flour)?$|try a|^or ",
+    "gf-spaghetti": r"^or .*pasta|noodle|^(?:dry |dried )?(?:spaghetti|pasta)(?: pasta)?$", "gf-pasta": r"^or .*pasta|^(?:dry |dried |uncooked )?(?:pasta|noodles?|egg pasta)$|whole[- ]?(?:wheat|grain)", "gf-lasagne": r"noodle|^lasagn[ae]", "gf-pastry": r"pillsbury|store|brand",
+    "gf-breadcrumbs": r"^or .*bread ?crumbs|^(?:(?:dry|dried|fine|plain|panko|soft) ?)*(?:bread ?crumbs?)?$", "salami": r"sausage|lap|chinese|cured",
+}
+
+
+def swap_note(new_id, note):
+    """The parts of a note that still make sense for the food that takes the old one's place."""
+    rx = NOT_ITS_NOTE.get(new_id)
+    parts = [p.strip() for p in (note or "").split(";")]
+    return "; ".join(p for p in parts if p and not (rx and re.search(rx, p, re.I)))
+
+
+def make_free_version(recipe, ing_by_id, keep_notes=False):
     """A gluten-free and nut-free version of a recipe, or None if it can't be
-    converted sensibly. Optional extras that clash are dropped."""
+    converted sensibly. Optional extras that clash are dropped. `keep_notes`: the
+    notes say how to prepare a thing, not what the source called it."""
     ids = {l["id"] for l in recipe["ingredients"] if not l.get("optional")}
-    if ids & {"yeast", "sourdough-starter"} and ids & {"plain-flour", "strong-flour"}:
+    if ids & {"yeast", "sourdough-starter"} and ids & FLOURS:
         return None   # a kneaded yeast dough doesn't survive a flour swap
     total_g = sum((grams_for(l.get("qty"), l.get("unit"), ing_by_id[l["id"]]) or 0)
                   for l in recipe["ingredients"] if not l.get("optional"))
@@ -533,7 +732,7 @@ def make_free_version(recipe, ing_by_id):
         ing = ing_by_id[line["id"]]
         gl, nt = offending(line, ing)
         if not (gl or nt):
-            new_lines.append(line)
+            new_lines.append(dict(line))       # its own copy: rewording one version must not change the other
             continue
         if line.get("optional"):
             did_gf |= gl
@@ -550,7 +749,7 @@ def make_free_version(recipe, ing_by_id):
             g = grams_for(line.get("qty"), line.get("unit"), ing) or 0
             if total_g and g / total_g > NUT_GARNISH_MAX_SHARE:
                 return None
-        repl, subs = table[line["id"]]
+        repl, subs, *hint = table[line["id"]]
         did_gf |= gl
         did_nf |= nt
         text_subs += subs
@@ -565,25 +764,57 @@ def make_free_version(recipe, ing_by_id):
                 return None
             new["qty"], new["unit"] = tidy_grams(g, r_ing)
         new.pop("note", None)
-        if line.get("note"):
+        if hint:
+            new["note"] = hint[0]
+        elif keep_notes:
+            if swap_note(repl, line.get("note")):
+                new["note"] = swap_note(repl, line["note"])
+        elif line.get("note"):
             new["note"] = f"instead of {line['note']}"
         swaps.append((ing["name"], r_ing["name"]))
-        new_lines.append(new)
+        # plain and wholemeal flour both become the one gluten-free blend
+        same = next((m for m in new_lines if m["id"] == repl and "qty" in m and "qty" in new and m["unit"] in ("g", "ml", "tsp", "tbsp", "each")
+                     and all(m.get(k) == new.get(k) for k in ("unit", "note", "optional", "absorb"))), None)
+        if same:
+            total = same["qty"] + new["qty"]
+            same["qty"] = int(total) if total == int(total) else round(total, 2)
+        else:
+            new_lines.append(new)
+        if line["id"] in WITH_IT and line.get("qty"):
+            other, tsp, why = WITH_IT[line["id"]]
+            new_lines.append({"id": other, "qty": max(.25, round((grams_for(line["qty"], line.get("unit"), ing) or 18) / 18 * tsp * 4) / 4), "unit": "tsp", "note": why})
     if not (did_gf or did_nf):
         return None
     which = "gluten- & nut-free" if did_gf and did_nf else "gluten-free" if did_gf else "nut-free"
     steps = []
     for s in recipe["steps"]:
+        if did_gf:
+            s = re.sub(FLOUR_VERB, lambda m, s=s: dust_with(m, s), s, flags=re.I)
         for rx, rep in text_subs:
             s = re.sub(rx, rep, s, flags=re.I)
         steps.append(s)
     low = lambda s: s[0].lower() + s[1:] if s and not s[:2].isupper() else s
-    changed = [f"{low(b)} instead of {low(a)}" if b else f"no {low(a)}" for a, b in dict.fromkeys(swaps)]
+    by_new = {}
+    for a, b in dict.fromkeys(swaps):
+        by_new.setdefault(b, []).append(low(a))
+    listed = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    changed = [f"{low(b)} instead of {listed(a)}" if b else f"no {listed(a).replace(' and ', ' or ')}" for b, a in by_new.items()]
+    flour = sum(grams_for(l.get("qty"), l.get("unit"), ing_by_id[l["id"]]) or 0 for l in new_lines if l["id"] in ("gf-flour", "gf-self-raising")) if did_gf else 0
+    words = " ".join(steps)
+    if flour and NEEDS_GLUTEN.search(words):
+        return None
+    if did_gf:
+        steps = [without_gluten(s) for s in steps]
+    dough = flour >= 100 and re.search(r"\bdough\b", words, re.I)
+    if flour >= 100 and (dough or "oven" in recipe["tools"] and re.search(r"\bbaked?\b|\bbaking (?!powder|soda)", words, re.I)) and "xanthan-gum" not in {l["id"] for l in new_lines}:
+        new_lines.append({"id": "xanthan-gum", "qty": max(.25, round(flour / 150) * .25), "unit": "tsp", "optional": True, "note": XANTHAN})
     v = dict(recipe)
     v["id"] = f"{recipe['id']}-{'gfnf' if did_gf and did_nf else 'gf' if did_gf else 'nf'}"
     v["name"] = f"{recipe['name']} ({which})"
     v["description"] = (recipe["description"].rstrip() + " " if recipe.get("description") else "") + \
-        (f"This {which} version uses " + ", ".join(changed) + "." if changed else f"This {which} version leaves out the optional extras.")
+        (f"This {which} version uses " + ", ".join(changed) + "." if changed else f"This {which} version leaves out the optional extras.") + \
+        (DOUGH_TIP + (" and roll it out between two sheets of baking paper." if ROLLED.search(words) else ".")
+         if dough and re.search(r"\bknead|\belastic\b", words, re.I) and "gnocchi" not in recipe["name"].lower() else "")
     v["ingredients"] = new_lines
     v["steps"] = steps
     v["convertedFrom"] = recipe["id"]
@@ -591,3 +822,23 @@ def make_free_version(recipe, ing_by_id):
     label = {"gluten-free": "Gluten-free version", "nut-free": "Nut-free version"}.get(which, "Gluten- & nut-free version")
     recipe.setdefault("variants", []).append({"id": v["id"], "label": label})
     return v
+
+
+# Beans that are bought dried and soaked, not in tins: a different thing to buy, with three times the calories.
+DRIED = {"kidney-beans": "dried-kidney-beans", "black-beans": "dried-black-beans", "white-beans": "dried-white-beans", "chickpeas": "dried-chickpeas",
+         "black-eyed-peas": "dried-black-eyed-peas", "pinto-beans": "dried-pinto-beans", "broad-beans": "dried-broad-beans"}
+SOAKS = re.compile(r"(?i)\bsoak\w*\b[^.]{0,60}\b(?:beans?|chick ?peas?|peas)\b[^.]{0,60}\b(?:overnight|hours?|night)\b|\b(?:beans?|chick ?peas?|peas)\b[^.]{0,40}\bsoak\w*\b[^.]{0,40}\b(?:overnight|hours?|night)\b")
+BOIL_HARD = "boil hard for 10 minutes before simmering"
+
+
+def dried_beans(lines, steps):
+    """The right beans for a recipe that soaks them, and the warning that dried kidney beans need (raw ones are poisonous)."""
+    soaks = any(SOAKS.search(s) for s in steps)
+    for l in lines:
+        note = l.get("note") or ""
+        if l["id"] in DRIED and l.get("unit") not in ("tin", "jar"):
+            says_dried = re.match(r"(?i)dried\b(?! or (?:tinned|canned)|, soaked overnight, or cooked)", note) or re.search(r"(?i)\bsoaked\b|(?<!patted )\bdried\b", note)
+            if (says_dried and (re.match(r"(?i)dried", note) or not re.search(r"(?i)tinned|canned|cooked", note))) or (soaks and not re.search(r"(?i)tinned|canned|cooked|drained", note)):
+                l["id"] = DRIED[l["id"]]
+        if l["id"] == "dried-kidney-beans" and "boil hard" not in note:
+            l["note"] = "; ".join(x for x in (note, BOIL_HARD) if x)

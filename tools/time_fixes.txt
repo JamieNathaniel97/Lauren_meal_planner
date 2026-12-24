@@ -1,0 +1,82 @@
+# Times worked out by hand from the method, where neither the source's figures nor the importer's reading
+# of the method are right (cooking mixed up with waiting, or several stages).
+# dish name or recipe id | preparing | cooking | waiting   (minutes)
+
+Sourdough Table Loaf | 30 | 45 | 1380
+Beans and Rice | 25 | 120 | 540
+Beet and Cabbage Stew | 20 | 130 | 0
+Boiled Yellow Split Peas | 10 | 60 | 360
+Coconut Rum-Battered Shrimp | 20 | 15 | 30
+Crystallised Orange Peel | 30 | 45 | 3120
+Meringata (Cream-filled Meringue Gateaux) | 20 | 150 | 120
+Saucepan Fudge Crackle Cookies | 20 | 20 | 480
+Springerle | 20 | 30 | 480
+Beef Jerky | 15 | 420 | 480
+Bánh Chưng | 120 | 440 | 180
+Overnight Oats | 5 | 0 | 720
+Texas Brisket Sandwiches | 25 | 540 | 510
+
+fr-braised-short-ribs | 45 | 240 | 30
+fr-gravlax | 20 | 0 | 2880
+fr-rillettes-de-porc | 30 | 240 | 120
+fr-sticky-rice | 10 | 25 | 240
+fr-tandoori-chicken | 30 | 25 | 200
+fr-chocolate-ganache | 10 | 10 | 0
+fr-macarons-parisiens | 90 | 40 | 1500
+fr-hoppin-john | 20 | 100 | 480
+fr-ethiopian-injera | 30 | 30 | 2880
+fr-sfogliatelle | 180 | 45 | 180
+wb-crock-pot-potato-soup | 20 | 600 | 0
+pd-honey-vanilla-ice-cream | 20 | 30 | 600
+wb-vanilla-ice-cream-egg-free | 15 | 0 | 180
+wb-lefse-norwegian-potato-flatbread | 60 | 40 | 0
+wb-s-mores | 2 | 5 | 0
+pd-panang-style-beef-curry | 10 | 30 | 0
+pd-naan-bread | 25 | 35 | 120
+fr-lamb-kofta | 30 | 10 | 60
+fr-alfajores | 45 | 15 | 90
+wb-mediterranean-grilled-tuna | 10 | 10 | 60
+# "Until tender" and "in batches" take longer than the source or the importer allowed.
+wb-barbecue-prime-rib | 20 | 270 | 20
+wb-dry-aged-prime-rib | 20 | 270 | 4350
+wb-binagoongan-sauteed-pork-with-shrimp-paste | 20 | 60 | 0
+wb-boiled-cocoyam | 10 | 25 | 0
+wb-braised-collard-greens | 20 | 150 | 0
+wb-bread-filled-with-potato-curry-pani-puri | 30 | 25 | 0
+wb-breaded-potato-wedges | 20 | 20 | 0
+wb-chickpea-curry-masaledaar-chole | 20 | 50 | 480
+wb-chipotle-lime-grilled-chicken | 15 | 15 | 50
+wb-corn-chowder | 20 | 35 | 0
+wb-crispy-buffalo-shrimp | 20 | 10 | 0
+wb-deep-fried-chiles-stuffed-with-potato-mirchi-bada | 25 | 35 | 0
+wb-east-african-beef-pilaf | 20 | 100 | 0
+wb-feijao-tropeiro-brazilian-beans-and-sausage | 20 | 90 | 480
+wb-froga-maltese-omelet | 15 | 35 | 0
+wb-gyuvetch-bulgarian-casserole | 25 | 120 | 0
+wb-hopping-john-with-pinto-or-great-northern-beans | 15 | 75 | 480
+wb-inarizushi-stuffed-sushi | 30 | 25 | 0
+wb-koshary-egyptian-pasta-salad-with-rice-and-lentils | 25 | 75 | 480
+wb-latkes | 15 | 20 | 0
+wb-potato-pancakes | 15 | 20 | 0
+wb-lentil-barley-and-tomato-soup | 15 | 50 | 480
+wb-nigerian-cocoyam-chips | 15 | 15 | 0
+wb-nigerian-jollof-rice | 25 | 80 | 0
+wb-nigiri-sushi | 20 | 20 | 0
+wb-ragi-dosa-south-indian-millet-and-rice-pancake | 15 | 20 | 900
+wb-spice-rubbed-grilled-chicken-breast | 15 | 15 | 0
+wb-white-bean-soup-bob-chorba | 20 | 90 | 210
+wb-kyopulo-eggplant-with-peppers-and-tomatoes | 20 | 40 | 0
+wb-appam-fermented-rice-pancake | 25 | 20 | 480
+wb-baba-ganoush | 10 | 20 | 0
+wb-beef-burgers-with-chipotle-mayo | 20 | 12 | 0
+wb-deep-fried-pretzels | 15 | 10 | 0
+wb-pineapple-fried-rice | 25 | 12 | 0
+wb-salted-fish-fried-rice | 15 | 10 | 0
+# The source gives one figure for the whole recipe; the cooking is part of it.
+fr-bok-choy-oyster-sauce | 5 | 5 | 0
+fr-camarones-mojo-de-ajo | 5 | 15 | 0
+fr-carbonara | 10 | 15 | 0
+fr-chicken-piccata | 15 | 15 | 0
+fr-elote | 10 | 10 | 0
+fr-pad-see-ew | 10 | 10 | 0
+fr-thai-basil-pork | 10 | 5 | 0

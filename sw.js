@@ -2,7 +2,7 @@
 // served from the cache first.
 // IMPORTANT: bump CACHE whenever any file changes (code, CSS or recipes),
 // otherwise installed phones keep showing the old version.
-const CACHE = "meal-planner-v6";
+const CACHE = "meal-planner-v7";
 
 // Recipe photos (from theunitools.com) are saved the first time they're
 // viewed online, so those recipes show their photo offline later. They live

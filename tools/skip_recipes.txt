@@ -1,0 +1,64 @@
+# Pages from the new sources that are left out by hand.   name | why
+Burple Nurples | a joke from a cartoon
+Cake Pan Goop | for greasing tins, not food
+Homemade Yellow Cake Mix | a dry mix, not a dish
+Self-rising Flour | an ingredient, not a dish
+Biscuit Mix for Backpacking | a dry mix, not a dish
+Burrito Mix | a dry mix, not a dish
+Noodles for Soup | a component, not a dish
+Cheese Filling for Peynirli Börek | a filling, not a dish
+Beurre Manié | a component, not a dish
+Mocha Buttercream | a component, not a dish
+Quick Sourdough Starter | a starter, not a dish
+Bulk Sausage | raw sausage meat, not a dish
+Edible Cookie Dough | uncooked flour isn't safe to eat
+Drunken Shrimp | uses live prawns eaten raw
+Pralin | a component, not a dish
+Wiejska (Polish Pork and Veal Sausage) | home curing and smoking; not something to follow from a short recipe
+No-Yeast Pizza Crust | a component, not a dish
+No-knead pizza dough | a component, not a dish
+Wholemeal Wheat Flour Pizza Dough | a component, not a dish
+Basic Bread Dough | a component, not a dish
+Pastry Dough | a component, not a dish
+Puff Pastry | a component, not a dish
+Shortcrust pastry | a component, not a dish
+Grandma's Pie Crust | a component, not a dish
+Sauerkraut Pierogi Filling | a filling, not a dish
+Hot Fudge Sauce | a sauce, not a dish
+Peanut Curry Sauce | a sauce, not a dish
+Red Bean Paste | a filling, not a dish
+Peach Chutney | a preserve, not a dish
+Onion jam | a preserve, not a dish
+Jam | a preserve, not a dish
+Apple Jelly | a preserve, not a dish
+Avocado Relish | a relish, not a dish
+
+# The same dish as one already here under another name
+Tortilla Española de Patatas | the same dish as spanish-tortilla
+Tortilla de Patatas | the same dish as spanish-tortilla
+Nuked Nachos | the same dish as wb-nachos
+Fast Food French Fries | the same dish as wb-french-fries
+Double Hamburgers | the same dish as wb-hamburger
+Bête Noire (Flourless Chocolate Cake) | the same dish as wb-flourless-chocolate-cake
+Drover's Damper | the same dish as pd-damper
+Socca (Italian Chickpea Flatbread) | the same dish as fr-socca
+English Breakfast | the same dish as pd-full-english-breakfast
+Pepper Soup | the same dish as wb-nigerian-pepper-soup
+Nigerian Puff Puff | the same dish as ut-puff-puff
+Gravlax | the same dish as ut-gravlaks
+Schnitzel | the same dish as ut-wiener-schnitzel
+Potato and Cauliflower Curry (Aloo Gobi) | the same dish as fr-aloo-gobi
+Dirty Desert Fried Eggs | the same dish as wb-fried-eggs
+Spaghetti alla Carbonara | the same dish as ut-spaghetti-carbonara
+Cornmeal Pancakes (Arepa) | the same dish as ut-arepas
+Kedjenou Chicken (Chicken and Vegetable Stew) | the same dish as ut-kedjenou
+Tirana Fërgesë with Peppers | the same dish as ut-fergese
+Apple Pie | the same dish as fr-apple-pie
+Simple Restaurant Miso Soup | the same dish as ut-miso-soup
+Algerian Couscous with Meat and Vegetables | the same dish as ut-couscous-algerien
+French Canadian Shepherd's Pie (Pâté Chinois) | the same dish as pd-pate-chinois
+Tod Mun (Thai Fish Cakes) | the same dish as fr-thai-fish-cakes
+French Omelette | the same dish as fr-french-omelette
+Hongshao Rou (Red Braised Pork Belly) | the same dish as ut-hong-shao-rou
+Spanish Potato Omelette | the same dish as spanish-tortilla
+Yoghurt Bread | its last stage is on another recipe's page

@@ -3,9 +3,10 @@
 //
 // Recipes live in data/recipes/*.json, listed in data/recipes/index.json
 // (a static site can't list a folder). Our own batches (batch-NN.json) keep
-// their method steps inline. Imported batches (unitools-NN, fork-NN) keep
-// them in data/steps/<same name>.json, loaded when a recipe is opened, so
-// the recipe list starts quickly. Adding a batch means: write the file, add
+// their method steps inline. Imported batches (unitools-NN, fork-NN,
+// wikibooks-NN, publicdomain-NN, medline-NN) keep them in
+// data/steps/<same name>.json, loaded when a recipe is opened, so the recipe
+// list starts quickly. Adding a batch means: write the file, add
 // its name to index.json, bump CACHE in sw.js.
 
 import { deriveRecipe } from "./derive.js";

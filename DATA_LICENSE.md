@@ -12,6 +12,26 @@ These files contain recipes adapted from openly licensed collections:
   contributors (https://github.com/futurechef/forkrecipe-recipes), licensed
   CC BY-SA 4.0. "ForkRecipe" and "FoodML" are trademarks of FoodML; this app
   is not ForkRecipe and is not endorsed by FoodML.
+- `data/recipes/wikibooks-*.json` and `data/steps/wikibooks-*.json`: adapted
+  from the **Wikibooks Cookbook** by the contributors to Wikibooks
+  (https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents), licensed
+  CC BY-SA 4.0. Each recipe links to its original page, where "View history"
+  lists the authors.
+- `data/recipes/medline-*.json` and `data/steps/medline-*.json`: adapted from
+  the MedlinePlus recipes (https://medlineplus.gov/recipes/), courtesy of
+  **MedlinePlus from the National Library of Medicine**. Public domain. The
+  National Library of Medicine does not endorse this app.
+- `data/recipes/publicdomain-*.json` and `data/steps/publicdomain-*.json`:
+  adapted from **Public Domain Recipes** (https://publicdomainrecipes.com/)
+  and **based.cooking** (https://based.cooking/), by their contributors.
+  Public domain (Unlicense).
+- `data/recipes/howtocook-*.json` and `data/steps/howtocook-*.json`:
+  translated from the Chinese and adapted from **HowToCook**
+  (https://github.com/Anduin2017/HowToCook), by its contributors. Public
+  domain (Unlicense).
+
+Each recipe also stores its own source, author, licence and, where there is
+one, a link to the original.
 
 **Changes made:** ingredients were matched to this app's ingredient list and
 renamed; amounts were converted (ForkRecipe ratios were scaled to real
@@ -22,8 +42,8 @@ by ingredient swaps with matching changes to the method text. Diet tags,
 allergens and nutrition are calculated by the app, not taken from the
 sources.
 
-These adapted recipes, and the matching entries in `data/ingredients.json`,
-are shared under the same licence: **Creative Commons
+The recipes adapted from the CC BY-SA collections, and the matching entries in
+`data/ingredients.json`, are shared under the same licence: **Creative Commons
 Attribution-ShareAlike 4.0 International**
 (https://creativecommons.org/licenses/by-sa/4.0/).
 

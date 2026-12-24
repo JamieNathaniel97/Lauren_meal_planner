@@ -1,6 +1,30 @@
 {
-  "about": "Hand-reviewed per-recipe safety fixes, applied by tools/import_all.py after the automatic rewrites in tools/text_safety.py. subs: [regex, replacement] applied to name, description, notes and steps. addIngredients / removeIngredients / swapIngredients edit the ingredient list. drop: remove this (importer-made) version. allow: phrases tools/safety_scan.py should accept in this recipe after review.",
+  "about": "Hand-reviewed per-recipe safety fixes, applied by tools/import_all.py after the automatic rewrites in tools/text_safety.py. subs: [regex, replacement] applied to name, description, notes and steps. addIngredients / removeIngredients / swapIngredients edit the ingredient list. drop: remove this (importer-made) version. allow: phrases tools/safety_scan.py should accept in this recipe after review. amounts: {recipe id: {ingredient id: [quantity, unit]}} replaces an amount in a ForkRecipe or UniTools recipe before anything else is worked out from it (the other sources use line_fixes.txt).",
+  "servings": {
+    "why": "the source's number of portions is far too small (or missing) for how rich the dish is",
+    "ut-pakhlava-baku": 40, "ut-salo-po-ukrainski": 30, "ut-asado-argentino": 16, "wb-carrot-cake": 16, "wb-sheer-khurma": 18
+  },
+  "amounts": {
+    "fr-peri-peri-chicken": {
+      "why": "10 parts chicken to 2 parts oil, lemon and chilli is only rough: a 1.5 kg bird would get 300 ml of oil and 75 g of salt",
+      "red-chilli": [8, "each"],
+      "garlic": [6, "clove"],
+      "lemon-juice": [100, "ml"],
+      "smoked-paprika": [1, "tbsp"],
+      "olive-oil": [100, "ml"],
+      "salt": [2.5, "tsp"]
+    }
+  },
   "fixes": {
+    "fr-egyptian-koshari-gf": {
+      "subs": [
+        [
+          "rice-rice vermicelli",
+          "the rice and rice vermicelli"
+        ]
+      ],
+      "why": "the original's \"rice-vermicelli\" is rice cooked with broken noodles"
+    },
     "fr-mantu-gf": {
       "allow": [
         "Chinese dumpling wrappers"
@@ -33,6 +57,284 @@
         ]
       ],
       "why": "the source suggested savoiardi or amaretti (almonds); the rewrite left awkward wording"
+    },
+    "fr-chicken-mole-poblano": {
+      "allow": [
+        "mole paste"
+      ],
+      "why": "the paste is made in the recipe from chillies, pumpkin seeds and sesame, with no nuts"
+    },
+    "fr-chicken-mole-poblano-gf": {
+      "allow": [
+        "mole paste"
+      ],
+      "why": "the paste is made in the recipe from chillies, pumpkin seeds and sesame, with no nuts"
+    },
+    "pd-chicken-satay-gfnf": {
+      "allow": [
+        "satay"
+      ],
+      "why": "the sauce is made with sunflower seed butter, and the name says so"
+    },
+    "fr-thai-basil-pork": {
+      "swapIngredients": {
+        "oysters": "palm-sugar"
+      },
+      "subs": [
+        [
+          "Oyster-flavored sugar \\(or palm sugar\\)",
+          "Palm sugar"
+        ]
+      ],
+      "why": "\"oyster-flavoured sugar\" had been read as oysters"
+    },
+    "fr-thai-basil-pork-gf": {
+      "swapIngredients": {
+        "oysters": "palm-sugar"
+      },
+      "subs": [
+        [
+          "Oyster-flavored sugar \\(or palm sugar\\)",
+          "Palm sugar"
+        ]
+      ],
+      "why": "\"oyster-flavoured sugar\" had been read as oysters"
+    },
+    "ut-solyanka": {
+      "removeIngredients": [
+        "cucumber"
+      ],
+      "subs": [
+        [
+          "Brined cucumbers; in strips",
+          "Brined cucumbers; in strips. Keep 150 ml of the brine"
+        ]
+      ],
+      "why": "the brine had been read as fresh cucumber"
+    },
+    "ut-num-banh-chok": {
+      "removeIngredients": [
+        "water"
+      ],
+      "why": "optional water lily stems had been read as water"
+    },
+    "wb-ice-cream-sandwich": {
+      "subs": [
+        [
+          "Repeat steps 15.16",
+          "Repeat steps 14–15"
+        ]
+      ],
+      "why": "the source's step numbers are one too high"
+    },
+    "wb-ice-cream-sandwich-gf": {
+      "subs": [
+        [
+          "Repeat steps 15.16",
+          "Repeat steps 14–15"
+        ]
+      ],
+      "why": "the source's step numbers are one too high"
+    },
+    "wb-biscuits-and-gravy": {
+      "subs": [
+        [
+          " \\(step 3\\)",
+          ""
+        ]
+      ],
+      "why": "the step number refers to the gravy's own list"
+    },
+    "wb-biscuits-and-gravy-gf": {
+      "subs": [
+        [
+          " \\(step 3\\)",
+          ""
+        ]
+      ],
+      "why": "the step number refers to the gravy's own list"
+    },
+    "ml-couscous-with-carrots-walnuts-and-raisins-gfnf": {
+      "subs": [
+        [
+          "^try whole-quinoa quinoa$",
+          "rinsed"
+        ]
+      ],
+      "why": "the note was about whole-wheat couscous"
+    },
+    "ut-injera": {
+      "removeIngredients": [
+        "yeast"
+      ],
+      "addIngredients": [
+        {
+          "id": "yeast",
+          "qty": 0.25,
+          "unit": "tsp",
+          "optional": true,
+          "note": "to start the ferment, only if you have no ersho (100 ml of the liquid from a previous batch)"
+        }
+      ],
+      "subs": [
+        [
+          "serving as both gluten-free bread and plate",
+          "used as both the plate and the spoon"
+        ]
+      ],
+      "why": "the source's 100 ml of yeast is ersho, the liquid starter from the last batch"
+    },
+    "wb-mato-de-pedralbes-spanish-maize-custard": {
+      "subs": [
+        [
+          "\\bmaize flour\\b",
+          "cornflour"
+        ],
+        [
+          "milk and gluten-free flour",
+          "milk and cornflour"
+        ]
+      ],
+      "why": "the starch (see line_fixes.txt)"
+    },
+    "wb-spicy-fried-rice": {
+      "subs": [
+        [
+          "Stir for about 30 minutes until fragrant",
+          "Stir for about 30 seconds, until fragrant"
+        ]
+      ],
+      "why": "a slip in the source: the whole dish takes 15 minutes"
+    },
+    "wb-table-point-boiled-beef-and-vegetables-tafelspitz": {
+      "subs": [
+        [
+          "5-quart \\(700 ml\\)",
+          "5-litre"
+        ],
+        [
+          "5-litre \\(700 ml\\)",
+          "5-litre"
+        ]
+      ],
+      "why": "the source's two sizes don't match"
+    },
+    "pd-beef-kidney": {
+      "addIngredients": [
+        {
+          "id": "white-wine",
+          "qty": 300,
+          "unit": "ml",
+          "note": "dry; 2 glasses"
+        }
+      ],
+      "why": "used in the method but missing from the source's list"
+    },
+    "pd-spiced-apple-pancakes": {
+      "addIngredients": [
+        {
+          "id": "butter",
+          "qty": 1,
+          "unit": "tbsp",
+          "note": "for the pan"
+        }
+      ],
+      "why": "used in the method but missing from the source's list"
+    },
+    "wb-causa-rellena-con-pollo-peruvian-layered-potato-and-chicken": {
+      "addIngredients": [
+        {
+          "id": "onion",
+          "qty": 0.5,
+          "unit": "each",
+          "note": "finely chopped"
+        }
+      ],
+      "why": "used in the method but missing from the source's list"
+    },
+    "wb-corn-chowder": {
+      "addIngredients": [
+        {
+          "id": "milk",
+          "qty": 900,
+          "unit": "ml",
+          "optional": true,
+          "note": "whole; to serve"
+        },
+        {
+          "id": "butter",
+          "qty": 100,
+          "unit": "g",
+          "optional": true,
+          "note": "unsalted; to serve"
+        },
+        {
+          "id": "pecorino",
+          "qty": 200,
+          "unit": "g",
+          "optional": true,
+          "note": "to serve"
+        }
+      ],
+      "why": "used in the method but missing from the source's list (stirred in at the table)"
+    },
+    "fr-xiao-long-bao-gf": {
+      "drop": true,
+      "why": "a wrapper thin enough for soup dumplings needs real gluten"
+    },
+    "wb-chicken-a-la-king-gf": {
+      "subs": [
+        [
+          "Serve over (?:gluten-free )?biscuits, ",
+          "Serve over "
+        ]
+      ],
+      "why": "a serving suggestion that isn't made in the recipe"
+    },
+    "wb-corned-beef-pie-gf": {
+      "subs": [
+        [
+          "Serve with vegetables, gravy, chips, peeled plum tomatoes, waffles, anything you like really\\.",
+          "Serve with vegetables, gluten-free gravy, chips or peeled plum tomatoes."
+        ]
+      ],
+      "why": "gravy granules and waffles usually contain wheat"
+    },
+    "wb-sausagemeat-pie-gf": {
+      "subs": [
+        [
+          "a little gravy",
+          "a little gluten-free gravy"
+        ]
+      ],
+      "why": "gravy granules usually contain wheat"
+    },
+    "pd-oaty-pancakes-gf": {
+      "subs": [
+        [
+          "bacon or sausages",
+          "bacon or gluten-free sausages"
+        ]
+      ],
+      "why": "British sausages usually contain wheat"
+    },
+    "wb-potato-stew-gf": {
+      "subs": [
+        [
+          "with sausages, meatballs",
+          "with gluten-free sausages, gluten-free meatballs"
+        ]
+      ],
+      "why": "British sausages usually contain wheat"
+    },
+    "wb-faina-chickpea-flatbread-gf": {
+      "subs": [
+        [
+          "a slice of pizza",
+          "a slice of gluten-free pizza"
+        ]
+      ],
+      "why": "a serving suggestion that isn't made in the recipe"
     }
   }
 }

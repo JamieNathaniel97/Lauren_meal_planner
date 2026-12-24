@@ -188,6 +188,7 @@ main {
   border-radius: 12px; padding: 11px 13px; margin: 12px 0; font-size: .92rem;
   background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
 }
+.banner.plan { background: var(--surface-2); color: var(--text); border-color: var(--line); }
 .banner.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: transparent; }
 .banner strong { display: block; margin-bottom: 3px; }
 .banner ul { margin: 6px 0 0; padding-left: 18px; }

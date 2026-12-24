@@ -35,7 +35,7 @@ burdock | Burdock root | burdock root | | | fv | v | 72 1.5 17 0.2 3.3 | |
 bamboo-shoots | Bamboo shoots | bamboo shoot | | | td | c | 27 2.6 5 0.3 2.2 | |
 water-chestnuts | Water chestnuts | water chestnut | | | td | c | 97 1.4 24 0.1 3 | tin=140 |
 banana-blossom | Banana blossom | banana blossom | | | td | c | 51 1.6 10 0.6 5.7 | |
-green-papaya | Green papaya | green papaya, green papaya or daikon | | | fv | v | 43 0.5 11 0.3 1.7 | each=800 |
+green-papaya | Green papaya | green papaya, green papaya or daikon, green papaya paste | | | fv | v | 43 0.5 11 0.3 1.7 | each=800 |
 corn-cob | Corn on the cob | corn on the cob, corn cob, ear of corn, ears of corn, choclo, choclo corn, choclo corn kernel, boiled peruvian corn | | | fv | v | 86 3.3 19 1.4 2 | each=250 |
 hominy | Hominy | hominy | | | td | c | 72 1.5 14 0.9 2.5 | tin=400 |
 artichoke | Artichokes | artichoke, artichoke heart | | | fv | v | 47 3.3 11 0.2 5.4 | each=120 |
@@ -102,6 +102,8 @@ ackee | Ackee (tinned) | ackee, canned ackee, tinned ackee | | | td | c | 151 2.
 # ---- dried chillies
 dried-chillies | Dried chillies | guajillo chilli, guajillo chile, guajillo chili, guajillo chilie, guajillo, ancho chili, ancho chile, ancho chilli, ancho chilie, pasilla chilli, pasilla chile, mulato chile, mulato chilli, arbol chile, morita chipotle chilie, chipotle, sichuan red chilie, kashmiri chili, red chilie, dried chilli, cobanero chilli, guindilla, guindilla pepper, timur pepper | | | ss | s | 324 12 70 6 27 | each=4 |
 scotch-bonnet | Scotch bonnet or habanero | scotch bonnet, scotch bonnet pepper, scotch bonnet chili, scotch bonnet chilli, scotch bonnet chillie, habanero, habanero chili, habanero chillie, aji limo, aji limo or habanero, aji limo or rocoto, locoto or jalapeno | | | fv | v | 40 1.9 9 0.4 1.5 | each=10 |
+green-chilli | Green chilli | green chilli, green chili, green chile, green chillies, jalapeno, serrano, serrano chile, long green chile, green chilies, jalapeno chillies | | | fv | f | 40 1.9 9 0.4 1.5 | each=15 |
+mild-chilli-powder | Mild chilli powder | mild chilli powder, mild chili powder, ancho chili powder | | | ss | s | 282 13 50 14 35 | tsp=2.5,tbsp=7.5 | SP
 chipotle-adobo | Chipotles in adobo | chipotle pepper in adobo, chipotle chiles in adobo, chipotle peppers in adobo | | | td | c | 70 2 10 2 5 | each=15 | BR
 aji-amarillo | Aji amarillo paste | aji amarillo paste, aji amarillo, aji panca paste, aji sauce |  |  | ss | f | 60 1.5 10 1.5 3 | tbsp=15,each=20 | BR
 # ---- meat
@@ -114,7 +116,7 @@ bacon | Bacon | bacon, smoked bacon, streaky bacon, thick cut bacon, lardon, smo
 pork-fat | Pork fat (lard, salo) | pork fat, pork back fat, smoked pork fat, rendered pork fat, aged salo, caul fat, smoked bacon fat, pork skin with fat, pork skin aspic | meat,pork | | mf | f | 800 3 0 88 0 | |
 lard | Lard | lard, lard or shortening, lard or butter, lard or oil, lard or vegetable oil, lard or neutral oil, lard or pork fat, lard or margarine, beef dripping or lard | meat,pork | | td | f | 898 0 0 99 0 | tbsp=13 |
 animal-fat | Dripping or duck fat | beef dripping, beef tallow, duck fat, goose fat, lamb tail fat, tail fat, mutton fat, lamb fat or neutral oil, mutton fat or oil |  meat | | td | f | 898 0 0 99 0 | tbsp=13 |
-sausages | Sausages | sausage, pork sausage, italian sausage, toulouse sausage, smoked sausage, white sausage, boiled sausage, frankfurter, dog bun sausage, rookworst, smoked rookworst sausage, smoked strasbourg, kielbasa, smoked kielbasa, andouille sausage, merguez sausage, tasso ham or andouille, chinese sausage | meat,pork | | mf | f | 301 13 3 26 0 | each=60 | MT
+sausages | Sausages | sausage, pork sausage, italian sausage, toulouse sausage, smoked sausage, white sausage, boiled sausage, frankfurter, dog bun sausage, rookworst, smoked rookworst sausage, smoked strasbourg, kielbasa, smoked kielbasa, andouille sausage, merguez sausage, tasso ham or andouille | meat,pork | | mf | f | 301 13 3 26 0 | each=60 | MT
 black-pudding | Blood sausage (morcilla) | morcilla, blood sausage, pig s blood | meat,pork | | mf | f | 297 10 15 22 0 | | MT
 cured-ham | Cured ham (prosciutto) | prosciutto, prosciutto crudo, serrano ham, njegusi prosciutto, jamon | meat,pork | | mf | f | 250 26 0 16 0 | slice=15 |
 salami | Salami | salami | meat,pork | | mf | f | 407 22 2 34 0 | slice=8 | MT
@@ -136,7 +138,7 @@ tinned-tuna | Tinned tuna | tinned tuna, canned tuna, tuna, tuna in olive oil, c
 mackerel | Mackerel or sardines | mackerel, sardine, herring, hilsa or herring, pickled herring | fish | fish | mf | f | 205 19 0 14 0 | each=150 |
 salt-cod | Salt cod | salt cod, saltfish | fish | fish | mf | f | 290 63 0 2.4 0 | |
 anchovies | Anchovies | anchovy, anchovie, anchovy fillet, oil packed anchovy fillet, anchovy fillets in oil | fish | fish | td | c | 210 29 0 10 0 | each=4 |
-dried-shrimp | Dried shrimp or shrimp paste | shrimp paste, belacan, belacan shrimp paste, terasi, terasi shrimp paste, bagoong shrimp paste, dried shrimp, maldive fish, crayfish | shellfish | crustaceans | ss | c | 250 50 5 3 0 | tsp=5,tbsp=15 |
+dried-shrimp | Dried shrimp | shrimp paste, belacan, belacan shrimp paste, terasi, terasi shrimp paste, bagoong shrimp paste, dried shrimp, maldive fish, crayfish | shellfish | crustaceans | ss | c | 250 50 5 3 0 | tsp=5,tbsp=15 |
 fish-roe | Fish roe | roe, roe or milt, whitefish or trout roe, fish roe | fish | fish | mf | f | 143 22 1.5 6.4 0 | |
 crab | Crab | crab, crab meat, dungeness crab, mud crab, jumbo lump blue crab meat | shellfish | crustaceans | mf | f | 87 18 0 1 0 | |
 lobster | Lobster (whole) | lobster, live lobster | shellfish | crustaceans | mf | f | 31 6.6 0 0.3 0 | each=600 |
@@ -174,11 +176,12 @@ dulce-de-leche | Dulce de leche | dulce de leche | dairy | milk | td | c | 315 6
 milk-powder | Milk powder | milk powder, full fat milk powder | dairy | milk | td | c | 496 26 38 27 0 | |
 ghee | Ghee or clarified butter | ghee, clarified butter, niter kibbeh, niter kibbeh spiced butter, niter kibbeh or ghee, ghee or butter, ghee or neutral oil, ghee or coconut oil, ghee or margarine, mustard oil or ghee, clarified butter or lard, neutral oil or ghee | dairy | milk | td | c | 900 0 0 100 0 | tbsp=13,tsp=4 |
 mayonnaise | Mayonnaise | mayonnaise, full fat mayonnaise, japanese mayonnaise, kewpie mayonnaise | egg | eggs,mustard | ss | f | 680 1 1 75 0 | tbsp=14 | BR
-ice-cream | Vanilla ice cream | vanilla ice cream, ice cream | dairy,egg | milk,eggs | fz | z | 207 3.5 24 11 0.7 | |
+ice-cream | Vanilla ice cream | vanilla ice cream, ice cream | dairy,egg | milk,eggs | fz | z | 207 3.5 24 11 0.7 | | NUT
 margarine | Margarine | margarine, margarine or lard | | | de | f | 717 0.2 0.7 80 0 | tbsp=14 |
 # ---- grains, flours, starches
 cooked-rice | Cooked rice | cooked rice, day old rice, day old jasmine rice, leftover rice, cooked white rice, cooked basmati rice, steamed rice, cooked jasmine rice, boiled rice, cold cooked rice, cooked short grain rice | | | td | f | 130 2.7 28 0.3 0.4 | |
 teff-flour | Teff flour | teff flour, teff | | | td | c | 366 13 73 2.4 8 | | GF
+sorghum-flour | Sorghum flour (jowar) | sorghum flour, sorghum or wheat flour | | | td | c | 359 8.4 77 3.3 6.6 | | GF
 sourdough-starter | Sourdough starter (rye or wheat) | rye starter, rye sourdough starter, sourdough starter, rye malt | gluten | gluten | td | f | 200 6 40 1 3 | |
 bors | Borș (fermented wheat bran) | bran bors, bors | gluten | gluten | td | f | 20 0.5 4 0 0 | |
 rice-cakes | Korean rice cakes (tteok) | garae tteok, tteok, rice cake, tteokbokki tteok | | | td | f | 230 4 50 0.5 0.5 | | GF
@@ -202,9 +205,11 @@ long-grain-rice | Long-grain rice | rice, white rice, long grain rice, long grai
 short-grain-rice | Short-grain (sushi) rice | short grain rice, short grain white rice, japanese short grain rice, short grain japanese rice, sushi rice, pudding rice, bomba rice, bomba or calasparra rice, calasparra rice | | | td | c | 358 6.5 79 0.5 1 | |
 glutinous-rice | Glutinous (sticky) rice | glutinous rice, sticky rice, thai glutinous rice | | | td | c | 370 6.8 81 0.6 2.8 | |
 brown-rice | Brown rice | brown rice | | | td | c | 362 7.5 76 2.7 3.4 | |
-rice-flour | Rice flour | rice flour, glutinous rice flour, mochiko, shiratamako | | | td | c | 366 6 80 1.4 2.4 | tbsp=10 | GF
-potato-starch | Potato or tapioca starch | potato starch, katakuriko, tapioca starch, cassava starch, arrowroot | | | td | c | 357 0.1 88 0.1 0.9 | tbsp=10,tsp=3 |
-polenta | Polenta or cornmeal | polenta, cornmeal, maize flour, maize meal, stone coarse cornmeal, stone coarse grit, grit, corn flour, precooked corn flour, masarepa corn flour, kama flour, sorghum or wheat flour | | | td | c | 370 8 79 1.8 4 | | GF
+rice-flour | Rice flour | rice flour | | | td | c | 366 6 80 1.4 2.4 | tbsp=10 | GF
+glutinous-rice-flour | Glutinous (sticky) rice flour | glutinous rice flour, mochiko, shiratamako | | | td | c | 366 6 80 1.4 2.4 | tbsp=10 | GF
+potato-starch | Potato starch | potato starch, katakuriko, tapioca starch, cassava starch, arrowroot | | | td | c | 357 0.1 88 0.1 0.9 | tbsp=10,tsp=3 | GF
+polenta | Polenta or cornmeal | polenta, cornmeal, maize flour, maize meal, stone coarse cornmeal, stone coarse grit, grit, corn flour | | | td | c | 370 8 79 1.8 4 | | GF
+masarepa | Masarepa (pre-cooked maize flour) | precooked corn flour, masarepa corn flour, masarepa | | | td | c | 362 7 79 1.5 4 | | GF
 masa-harina | Masa harina | masa harina | | | td | c | 365 9 76 4 6 | | GF
 egg-noodles | Egg noodles | egg noodle, wheat noodle, thin wheat noodle, thin shanghai noodle, ramen noodle, lo mein noodle, udon noodle, udon, chow mein noodle | gluten,egg | gluten,eggs | td | c | 384 14 71 4.4 3.3 | nest=60 |
 soba | Soba noodles | soba noodle, soba | gluten | gluten | td | c | 336 14 68 1.7 4 | | GF
@@ -233,19 +238,19 @@ gf-flatbread | Gluten-free flatbread or wrap | gluten free flatbread, gluten fre
 popcorn | Popcorn (plain) | popcorn, plain popcorn | | | td | c | 387 13 78 4.5 15 | handful=8 | BR
 baguette | Baguette | baguette, crusty baguette, grilled baguette slice | gluten | gluten | bk | c | 270 9 56 1 2.4 | each=250,slice=20 |
 rye-bread | Rye bread | rye bread, dark rye bread | gluten | gluten | bk | c | 259 8.5 48 3.3 5.8 | slice=32 |
-biscuits | Digestive biscuits | digestive biscuit, graham cracker, graham cracker crumb, shortbread biscuit, gingersnap cookie, milk biscuit, savoiardi, ladyfinger, oyster cracker, gingerbread | gluten,dairy | gluten,milk | td | c | 480 7 66 21 3 | each=15 | NUT
+biscuits | Digestive biscuits | digestive biscuit, graham cracker, graham cracker crumb, shortbread biscuit, gingersnap cookie, milk biscuit, oyster cracker, gingerbread | gluten,dairy | gluten,milk | td | c | 480 7 66 21 3 | each=15 | NUT
 cornflakes | Cornflakes | cornflake | gluten | gluten | td | c | 378 7 84 0.9 3 | | GF
 crisps | Plantain crisps or chips | plantain crisp, cancha or chifle | | | td | c | 530 2.3 60 32 3 | | GF
 oat-flour-gf | Gluten-free oat flour | gluten free oat flour | | | td | c | 400 13 66 9 7 | | OAT
 # ---- pulses, nuts, seeds
 lentils-brown | Green or brown lentils | lentil, green lentil, brown lentil, brown or green lentil, green or brown lentil, puy lentil | | | td | c | 352 25 63 1 11 | |
-yellow-split-peas | Split peas or dal | yellow split pea, split pea, green split pea, toor dal, chana dal, moong dal, yellow moong dal, split yellow mung dal, yellow lentil, urad dal, black urad dal, grey pea, fried split pea, chickpea dal | | | td | c | 341 24 60 1.2 25 | | GF
+yellow-split-peas | Split peas | yellow split pea, split pea, green split pea, toor dal, chana dal, moong dal, yellow moong dal, split yellow mung dal, yellow lentil, urad dal, black urad dal, grey pea, fried split pea, chickpea dal | | | td | c | 341 24 60 1.2 25 | | GF
 white-beans | White beans (cannellini, butter beans) | white bean, cannellini bean, butter bean, white butter bean, canned butter bean, haricot bean, great northern bean, gigantes bean, tarbais bean, fabes bean, navy bean, lima bean, baby lima bean, borlotti, borlotti bean, beans, bean | | | td | c | 114 7.5 20 0.5 6 | tin=400 |
 lupini-beans | Lupini beans | lupini bean, lupin bean, lupini | | lupin | td | c | 119 16 10 2.9 4.5 | |
 black-eyed-peas | Black-eyed beans | black eyed pea, black eyed bean, pigeon pea, ful medames bean | | | td | c | 116 7.7 21 0.5 6.5 | tin=400 |
 baked-beans | Baked beans | baked bean | | | td | c | 84 4.8 15 0.6 3.8 | tin=415 | BR
 soybeans | Soybeans | soybeans, fermented locust bean | | soya | td | c | 446 36 30 20 9 | |
-tempeh | Tempeh | tempeh | | soya | de | f | 193 20 9 11 0 | |
+tempeh | Tempeh | tempeh | | soya | de | f | 193 20 9 11 0 | | BR
 silken-tofu | Silken tofu | silken tofu, soft tofu, silken, silken or soft tofu | | soya | de | f | 55 4.8 2.9 2.7 0.1 | block=300 |
 tofu-puffs | Fried tofu puffs | fried tofu puff, fried tofu | | soya | de | f | 270 19 9 20 4 | |
 almonds | Almonds | almond, blanched almond, flaked almond, slivered almond, cilantro and almond sliver |  | nuts | td | c | 579 21 22 50 12 | handful=30,each=1.2 | 
@@ -275,7 +280,9 @@ gf-kecap-manis | Gluten-free sweet soy sauce | gluten free sweet soy sauce, glut
 gochujang | Gochujang | gochujang, red pepper paste, biber salcas pepper paste, biber salcasi | gluten | gluten,soya | ss | f | 230 5 45 2 3 | tbsp=18 |
 gf-gochujang | Gluten-free gochujang | gluten free gochujang | | soya | ss | f | 230 5 45 2 3 | tbsp=18 | GF
 doenjang | Doenjang (soybean paste) | doenjang, soybean paste | gluten | gluten,soya | ss | f | 190 12 18 7 5 | tbsp=18 |
-doubanjiang | Doubanjiang (chilli bean paste) | doubanjiang, chilli bean paste, chili bean paste, fermented black bean, fermented red bean curd | gluten | gluten,soya | ss | c | 180 9 15 9 6 | tbsp=18 |
+doubanjiang | Doubanjiang (chilli bean paste) | doubanjiang, chilli bean paste, chili bean paste | gluten | gluten,soya | ss | c | 180 9 15 9 6 | tbsp=18 |
+fermented-black-beans | Fermented black beans (douchi) | fermented black bean | gluten | gluten,soya | ss | c | 200 17 17 8 8 | |
+fermented-tofu | Fermented tofu (bean curd) | fermented red bean curd | gluten | gluten,soya | ss | c | 150 10 8 9 1 | |
 black-vinegar | Chinese black vinegar | chinkiang black vinegar, chinkiang black rice vinegar, black vinegar, black vinegar dipping | gluten | gluten | ss | c | 54 1 10 0 0 | tbsp=15 |
 shaoxing | Shaoxing rice wine | shaoxing rice wine, shaoxing wine, rice wine, chinese cooking wine | gluten,alcohol | gluten,sulphites | ss | c | 130 1.6 4 0 0 | tbsp=15 |
 dry-sherry | Dry sherry | dry sherry, sherry, rice wine or dry sherry, madeira, dry madeira, marsala, marsala wine, dry marsala wine, sweet wine, tej or dry white wine | alcohol | sulphites | dr | c | 140 0.2 6 0 0 | tbsp=15 |
@@ -293,18 +300,18 @@ peanut-oil | Groundnut (peanut) oil | groundnut oil, peanut oil, groundnut oil o
 mustard-oil | Mustard oil | mustard oil | | mustard | td | c | 884 0 0 100 0 | tbsp=13 |
 horseradish | Horseradish | horseradish | | | ss | f | 48 1.2 11 0.7 3.3 | tbsp=15 | BR
 harissa | Harissa | harissa, harissa paste | | | ss | c | 120 3 10 8 5 | tsp=5,tbsp=15 | BR
-sriracha | Hot sauce (sriracha, Tabasco) | sriracha, hot sauce, frank s redhot original sauce, pepper sauce, tabasco, sriracha or chili oil, salsa lizano, shito sauce, zhug, zhug sauce, sambal, sambal oelek, sambal paste, toum, rouille, amba, piri piri chillie | | | ss | c | 93 1.9 19 0.9 2.2 | tsp=5,tbsp=15 | BR
+sriracha | Hot sauce (sriracha, Tabasco) | sriracha, hot sauce, frank s redhot original sauce, pepper sauce, tabasco, sriracha or chili oil, salsa lizano, zhug, zhug sauce, sambal, sambal oelek, sambal paste, toum, rouille, amba, piri piri chillie | | | ss | c | 93 1.9 19 0.9 2.2 | tsp=5,tbsp=15 | BR
 chilli-oil | Chilli oil or crisp | chili oil, chilli oil, chili crisp, chili oil with sediment | | | ss | c | 700 2 6 75 2 | tsp=5,tbsp=13 | BR
 tomato-passata | Passata | tomato passata, passata, tomato sauce, tomato passata smooth puree, tomato juice, tomatoes a spoon of tomato paste | | | td | c | 30 1.4 5 0.2 1.2 | |
 pomegranate-molasses | Pomegranate molasses | pomegranate molasse, pomegranate molasses | | | ss | c | 266 0 66 0 0 | tbsp=20 |
 sumac | Sumac | sumac | | | ss | s | 239 4.3 64 14 28 | tsp=3 |
-thai-red-paste | Thai red or massaman curry paste | thai red curry paste, red curry paste, massaman curry paste, laksa paste, mole negro paste, green papaya paste | shellfish | crustaceans | ss | f | 130 3 15 6 4 | tbsp=15 | BR
+thai-red-paste | Thai red or massaman curry paste | thai red curry paste, red curry paste, massaman curry paste | shellfish | crustaceans | ss | f | 130 3 15 6 4 | tbsp=15 | BR
 curry-roux | Japanese curry roux | japanese curry roux block, curry roux | gluten | gluten | ss | c | 512 6 46 34 2 | each=20 |
 achiote | Achiote (annatto) paste | achiote paste, achiote, annatto, annatto seed, achiote or paprika | | | ss | s | 300 5 40 10 15 | tbsp=15 | SP
 tonkatsu-sauce | Tonkatsu or okonomiyaki sauce | tonkatsu sauce, okonomiyaki sauce, okonomi sauce, browning sauce | gluten | gluten,soya | ss | c | 130 1 30 0.2 1 | tbsp=18 |
 ponzu | Ponzu | ponzu sauce, ponzu | gluten | gluten,soya | ss | c | 60 4 10 0 0 | tbsp=15 |
 umeboshi | Umeboshi | umeboshi, umeboshi or tuna mayo | | | td | f | 30 1 5 0.5 3 | each=10 |
-nori | Nori or wakame seaweed | nori, nori sheet, wakame, kombu, aonori, seaweed | | | td | c | 35 6 5 0.3 0.3 | each=3 |
+nori | Nori seaweed | nori, nori sheet, wakame, kombu, aonori, seaweed | | | td | c | 35 6 5 0.3 0.3 | each=3 |
 red-bean-paste | Sweet red bean paste | red bean paste, tsubuan or koshian, tsubuan, koshian | | | td | c | 240 5 55 0.5 6 | |
 kinako | Kinako (roasted soy flour) | kinako dusting, kinako | | soya | td | c | 450 37 28 26 18 | |
 matcha | Matcha | matcha, matcha powder, ceremonial grade matcha powder, green tea | | | dr | c | 324 30 39 5 39 | tsp=2 |
@@ -313,10 +320,10 @@ black-tea | Black tea | strong brewed black tea, black tea, fermented tea leave 
 cocoa | Cocoa powder | cocoa powder, cocoa, unsweetened cocoa powder, dutch process cocoa powder, unsweetened dutch process cocoa powder, cocoa the icing | | | td | c | 228 20 58 14 37 | tbsp=7 | NUT
 dark-chocolate | Dark chocolate | dark chocolate, bittersweet chocolate, mini dark chocolate chip, chocolate chip, dark chocolate glaze, chocolate sprinkle, chocolate the glaze, dark chocolate fondant glaze | dairy | milk | td | c | 546 4.9 61 31 7 | | NUT
 jam | Jam | jam, apricot jam, plum jam, blackcurrant jam, lingonberry jam, cranberry jam, lingonberry sauce, sour cream and jam, apricot chutney | | | td | c | 250 0.4 63 0 1 | tbsp=20 |
-golden-syrup | Golden syrup or treacle | golden syrup, treacle, golden syrup or treacle, light corn syrup, dark corn syrup, corn syrup, maltose syrup, simple syrup, apple or dark syrup, date syrup, date paste | | | td | c | 325 0.3 81 0 0 | tbsp=20 |
+golden-syrup | Golden syrup | golden syrup, treacle, golden syrup or treacle, light corn syrup, dark corn syrup, corn syrup, maltose syrup, simple syrup, apple or dark syrup, date syrup, date paste | | | td | c | 325 0.3 81 0 0 | tbsp=20 |
 icing-sugar | Icing sugar | icing sugar, powdered sugar, confectioners sugar, sugar coating, cinnamon and icing sugar | | | td | c | 398 0 100 0 0 | tbsp=8 |
 palm-sugar | Palm or rock sugar | palm sugar, rock sugar, jaggery, chancaca, panela, cane sugar block | | | td | c | 383 0.4 95 0.1 0 | tbsp=12 |
-vanilla | Vanilla extract or pod | vanilla, vanilla extract, pure vanilla extract, vanilla bean, vanilla pod, vanilla sugar, vanilla extract and fine salt, kosher salt and vanilla extract | | | td | c | 288 0.1 13 0.1 0 | tsp=4,each=3 |
+vanilla | Vanilla extract or pod | vanilla, vanilla extract, pure vanilla extract, vanilla bean, vanilla pod, vanilla extract and fine salt, kosher salt and vanilla extract | | | td | c | 288 0.1 13 0.1 0 | tsp=4,each=3 |
 rose-water | Rose or orange blossom water | rose water, rosewater, orange blossom water, kewra water | | | td | c | 2 0 0.3 0 0 | tsp=5,tbsp=15 |
 agar | Agar agar | agar agar powder, agar | | | td | c | 26 0.5 7 0 0.5 | tsp=2 |
 rennet | Rennet | rennet | animal-rennet | | td | f | 0 0 0 0 0 | tsp=5 |
@@ -330,7 +337,7 @@ pate | Chicken liver pâté | chicken liver pate | meat | | mf | f | 319 13 3 28
 ground-ginger | Ground ginger | ground ginger, ginger powder, dry ginger | | | ss | s | 335 9 72 4.2 14 | tsp=2 |
 cumin-seeds | Cumin seeds | cumin seed, caraway seed, caraway, salt and caraway seed, ajwain seed | | | ss | s | 375 18 44 22 11 | tsp=2 |
 coriander-seeds | Coriander seeds | coriander seed | | | ss | s | 298 12 55 18 42 | tsp=2 |
-fennel-seeds | Fennel or anise seeds | fennel seed, ground fennel, anise seed, aniseed, star anise, celery seed | | | ss | s | 345 16 52 15 40 | tsp=2,each=1 |
+fennel-seeds | Fennel or anise seeds | fennel seed, ground fennel, anise seed, aniseed, star anise | | | ss | s | 345 16 52 15 40 | tsp=2,each=1 |
 cardamom | Cardamom | cardamom, cardamom pod, green cardamom pod, black cardamom pod, black cardamom, cardamom pods and bay leaf | | | ss | s | 311 11 68 6.7 28 | each=0.3,tsp=2 |
 cloves | Cloves | clove, cloves | | | ss | s | 274 6 66 13 34 | each=0.1,tsp=2 |
 allspice | Allspice | allspice, allspice berrie, allspice and white pepper | | | ss | s | 263 6 72 8.7 22 | tsp=2,each=0.2 |
@@ -345,10 +352,20 @@ asafoetida | Asafoetida | asafoetida, hing | gluten | gluten | ss | s | 297 4 68
 five-spice | Chinese five-spice | five spice powder, chinese five spice powder, five spice | | | ss | s | 300 10 65 8 25 | tsp=2 | SP
 amchur | Amchur (dried mango powder) | amchur, amchoor, amchur or lemon juice | | | ss | s | 330 3 80 2 10 | tsp=2 |
 chaat-masala | Chaat masala | chaat masala, chaat masala and lemon wedge | | | ss | s | 250 10 50 4 20 | tsp=3 | SP
-spice-blend | Spice blend | spice blend, spice, spices, baharat, baharat spice mix, berbere, berbere spice blend, mitmita spice, khmeli suneli, hawaij spice mix, bizar spice mix, shawarma spice blend, kabsa baharat, seven spice, seven spice mix, quatre epice, biryani masala, char masala, tarka spice, suya spice mix, creole seasoning, old bay seasoning, bbq dry rub, pumpkin pie spice, sazon, cayenne pepper and garlic powder, smoked paprika and oregano, mexican cinnamon or spices, panch phoron, zaatar | | | ss | s | 300 12 55 8 25 | tsp=2.5,tbsp=7 | SP
+spice-blend | Spice blend | spice blend, spice, spices, baharat, baharat spice mix, berbere, berbere spice blend, mitmita spice, khmeli suneli, hawaij spice mix, bizar spice mix, shawarma spice blend, kabsa baharat, seven spice, seven spice mix, quatre epice, biryani masala, char masala, tarka spice, creole seasoning, old bay seasoning, bbq dry rub, pumpkin pie spice, sazon, cayenne pepper and garlic powder, smoked paprika and oregano, mexican cinnamon or spices, panch phoron, zaatar | | | ss | s | 300 12 55 8 25 | tsp=2.5,tbsp=7 | SP
 ginger-garlic-paste | Ginger-garlic paste | ginger garlic paste, garlic ginger paste, garlic and ginger | | | ss | f | 100 3 20 1 3 | tsp=5,tbsp=15 |
 onion-powder | Onion powder | onion powder | | | ss | s | 341 10 79 1 15 | tsp=2.5 |
 lime-loomi | Dried lime (loomi) | lime loomi, persian limes limoo omani, loomi, dried lime, goraka or tamarind, kukum puli | | | ss | s | 250 2 60 1 15 | each=6 |
 mahlab | Mahlab | mahlab | | nuts | ss | s | 400 15 50 20 10 | tsp=2 |
 smoking-wood | Wood chips (for smoking) | hickory, smoking wood chip, hardwood chunk, post oak wood split, food grade beeswax |  |  | td | c | 0 0 0 0 0 | each=100 | 
 sausage-casings | Sausage casings | sausage casing | meat,pork | | mf | f | 0 0 0 0 0 | |
+# ---- found by checking the older sources with the strict matcher (these had been matched to a safe but wrong food)
+crispy-onions | Crispy fried onions (shop-bought) | french fried onion, crispy fried onion, crispy onion, fried onion, fried shallot, crispy shallot, crispy fried shallot, fried onion ring, french fried onion ring | gluten | gluten | td | c | 590 6 40 44 5 | tbsp=7 | 
+celery-seed | Celery seeds or celery salt | celery seed, celery salt, ground celery seed, celery powder, celery flake |  | celery | ss | s | 392 18 41 25 12 | tsp=2 | 
+chinese-sausage | Chinese sausage (lap cheong) | chinese sausage, lap cheong, lap xuong, lap chong, lop cheung, chinese pork sausage, dried chinese sausage, lap cheong sausage, lapcheong | meat,pork,gluten | gluten,soya | mf | f | 450 20 15 34 0 | each=45 | 
+sponge-fingers | Sponge fingers (ladyfingers) | savoiardi, ladyfinger, sponge finger, boudoir, lady finger, ladyfinger biscuit, savoiardi biscuit, ladyfinger sponge, ladyfinger cookie | gluten,egg | gluten,eggs | td | c | 390 8 80 4 1 | each=8 | 
+suya-spice | Suya spice (yaji) | suya spice, suya pepper, yaji, suya spice mix, yaji spice, suya, suya seasoning, suya spice powder |  | peanuts | ss | s | 400 15 35 22 12 | tsp=2.5,tbsp=7 | SP
+mole-paste | Mole paste | mole paste, mole, mole negro paste, mole poblano paste, mole sauce, dona maria mole, mole negro, mole poblano, dona maria mole sauce, prepared mole, prepared mole sauce, black mole paste, mole sauce paste, red mole paste | gluten | gluten,nuts,peanuts,sesame | ss | c | 500 8 40 35 10 | tbsp=16 | 
+laksa-paste | Laksa or rendang paste | laksa paste, rendang paste, rendang curry paste, laksa spice paste, malaysian curry paste, nyonya curry paste, indonesian curry paste, nasi goreng paste, sambal goreng paste, bumbu paste, singapore laksa paste, bumbu bali | fish,shellfish,gluten | fish,crustaceans,nuts,peanuts,gluten | ss | f | 200 4 14 14 4 | tbsp=15 | 
+kama-flour | Kama (Estonian roasted barley, rye, oat and pea flour) | kama flour, kama | gluten | gluten | td | c | 380 14 65 5 10 | tbsp=10 | 
+shito | Shito (Ghanaian hot pepper sauce) | shito sauce, shito | fish,shellfish | fish,crustaceans | ss | c | 400 10 15 33 5 | tbsp=15 | BR

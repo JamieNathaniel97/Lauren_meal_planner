@@ -13,7 +13,7 @@ potato | potato, chip, chips, fries, french fry, french fries, waxy potato, flou
 baby-potatoes | baby potato, new potato
 sweet-potato | sweet potato, orange flesh sweet potato, camote, japanese sweet potato
 red-pepper | red pepper, red bell pepper, bell pepper, sweet pepper, red and green bell pepper, mixed sweet bell pepper, fleshy red pepper, red and yellow bell pepper, green and red bell pepper, red and green bell peppers
-green-pepper | green pepper, green bell pepper, long green pepper, green sivri pepper
+green-pepper | green pepper, green bell pepper, long green pepper, green sivri pepper, poblano pepper, roasted green chile
 courgette | courgette, zucchini, korean zucchini
 aubergine | aubergine, eggplant, globe eggplant, japanese eggplant, slender eggplant, thai eggplant, thai aubergine, african aubergine
 tomato | tomato, plum tomato, roma tomato, vine tomato, ripe tomato
@@ -35,7 +35,7 @@ apple | apple, tart apple, firm apple, granny smith, tart cooking apple, firm ta
 banana | banana
 mango | mango, ataulfo mango
 avocado | avocado
-red-chilli | chilli, red chilli, chili, chile, green chilli, red chili, green chili, red chile, green chile, chillies, red chillies, green chillies, birds eye chilli, bird s eye chili, bird s eye chilies, thai bird s eye chili, thai bird s eye chilies, thai bird s eye chilis, red bird s eye chilies, bird s eye chillies, thai chillies, jalapeno, serrano, serrano chile, long green chile, long red chili and green chili, green chilies, jalapeno chillies, african bird s eye chilies, pili pili chilli, piri piri chilli, malagueta chilli, cherry pepper, poblano pepper, hot pepper, hot cherry pepper
+red-chilli | chilli, red chilli, chili, chile, red chili, red chile, chillies, red chillies, birds eye chilli, bird s eye chili, bird s eye chilies, thai bird s eye chili, thai bird s eye chilies, thai bird s eye chilis, red bird s eye chilies, bird s eye chillies, thai chillies, long red chili and green chili, african bird s eye chilies, pili pili chilli, piri piri chilli, malagueta chilli, cherry pepper, hot pepper, hot cherry pepper
 coriander | coriander, cilantro, laksa leaf, samat, samat or coriander, cilantro leaves and tender stem, cilantro and tender stem, coriander leaf, cilantro leave, culantro, sawtooth coriander, cilantro sprig, cilantro with stem, coriander and parsley, cilantro and flat leaf parsley
 basil | basil, basil leave, thai basil, holy basil, purple basil, thai holy basil, thai basil leave, holy basil leave
 parsley | parsley, flat leaf parsley, curly parsley, flat leaf parsley leave, flat leaf parsley sprig
@@ -128,7 +128,7 @@ ground-cumin | cumin, ground cumin
 ground-coriander | ground coriander
 turmeric | turmeric, turmeric powder
 chilli-flakes | chilli flake, chili flake, red pepper flake, crushed red pepper, red chili flake, chile flake, red chilli flake, peperoncino, pul biber, pul biber flake, aleppo pepper, aleppo pepper flake, gochugaru, gochugaru flake, cayenne or aleppo pepper
-chilli-powder | chilli powder, ground red pepper, chili powder, kashmiri chili powder, kashmiri chilli powder, kashmiri red chili powder, kashmiri red chilli powder, red chile powder, cayenne pepper, cayenne, ancho chili powder, chile powder
+chilli-powder | chilli powder, ground red pepper, chili powder, kashmiri chili powder, kashmiri chilli powder, kashmiri red chili powder, kashmiri red chilli powder, red chile powder, cayenne pepper, cayenne, chile powder
 paprika | paprika, sweet paprika, sweet hungarian paprika
 smoked-paprika | smoked paprika, sweet smoked paprika, smoked sweet paprika, pimenton, sweet pimenton de la vera
 cinnamon | cinnamon, ground cinnamon
