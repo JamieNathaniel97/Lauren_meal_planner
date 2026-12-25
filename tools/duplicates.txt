@@ -1,0 +1,72 @@
+# The same dish twice in UniTools and ForkRecipe, compared by hand: keep | leave out, leave out ...
+# The one kept has a photo or exact amounts, and can still be found by the other's name.
+# Variations (another meat, another country's version) are different dishes and stay.
+ut-jollof-rice | fr-jollof-rice
+ut-misir-wat | fr-misir-wot
+ut-egusi-soup | fr-egusi-stew
+ut-doro-wat | fr-ethiopian-doro-wat
+ut-injera | fr-ethiopian-injera
+ut-suya | fr-suya-spiced-beef
+fr-braised-short-rib | fr-braised-short-ribs
+ut-key-lime-pie | fr-key-lime-pie
+ut-pulled-pork | fr-pulled-pork-shoulder
+ut-fish-and-chips | fr-fish-and-chips
+fr-scottish-kedgeree | fr-kedgeree
+fr-scotch-egg | fr-scotch-eggs
+ut-jerk-chicken | fr-jerk-chicken
+ut-mantu-afghan | fr-mantu
+ut-mapo-tofu | fr-sichuan-mapo-tofu, fr-ma-po-tofu
+fr-red-braised-pork | ut-hong-shao-rou
+fr-kung-pao-chicken | ut-gong-bao-chicken
+ut-qingzheng-yu | fr-steamed-fish-ginger-soy
+fr-bok-choy-in-oyster-sauce | fr-bok-choy-oyster-sauce
+ut-borscht | fr-borscht
+ut-goulash | fr-beef-goulash
+ut-gravlaks | fr-gravlax
+fr-stuffed-peppers | fr-stuffed-bell-peppers
+ut-apfelstrudel | fr-apple-strudel
+fr-salt-baked-branzino | fr-salt-crusted-fish
+ut-koettbullar | fr-swedish-meatballs
+ut-pastel-de-nata | fr-pasteis-de-nata
+ut-sauerbraten | fr-sauerbraten
+ut-ratatouille | fr-french-ratatouille
+fr-duck-confit | fr-confit-canard
+fr-financier | fr-financiers
+fr-chocolate-fondant | fr-chocolate-lava-cake
+fr-macarons | fr-macarons-parisiens
+ut-moules-marinieres | fr-moules-mariniere
+ut-tarte-tatin | fr-apple-tarte-tatin
+ut-rogan-josh | fr-lamb-rogan-josh
+ut-palak-paneer | fr-saag-paneer
+ut-tahdig | fr-persian-rice, fr-persian-tahdig, fr-persian-rice-tahdig
+ut-ceviche | fr-peruvian-ceviche, fr-ceviche-clasico
+ut-melanzane-alla-parmigiana | fr-eggplant-parmigiana
+fr-gnocchi-al-burro | fr-gnocchi-di-patate
+ut-spaghetti-carbonara | fr-pasta-alla-carbonara, fr-carbonara
+fr-italian-acqua-pazza | fr-acqua-pazza
+ut-bucatini-all-amatriciana | fr-amatriciana
+fr-farrotto | fr-farro-risotto
+fr-miso-black-cod | fr-japanese-miso-glazed-cod
+fr-daifuku-mochi | fr-mochi-daifuku
+fr-kalbi | fr-korean-short-ribs
+fr-beef-bulgogi | fr-korean-bulgogi
+ut-alfajores | fr-alfajores
+fr-brigadeiros | fr-brigadeiro
+ut-moqueca-baiana | fr-moqueca-de-peixe
+fr-carnitas | fr-pork-carnitas
+fr-elotes | fr-elote, fr-elote-callejero
+ut-tacos-al-pastor | fr-al-pastor
+ut-mole-poblano | fr-chicken-mole-poblano
+fr-shakshuka-green | fr-shakshuka-verde
+fr-mujadara | fr-middle-eastern-mujaddara
+ut-tabbouleh | fr-tabouli
+fr-tagine-lamb | fr-lamb-tagine
+ut-koshari | fr-egyptian-koshari
+ut-rendang | fr-rendang, fr-beef-rendang
+ut-gazpacho | fr-gazpacho
+ut-tortilla-espanola | fr-tortilla-espanola
+fr-churros-con-chocolate | fr-spanish-churros
+fr-som-tam | fr-som-tum, fr-green-papaya-salad
+ut-pad-krapow-moo | fr-thai-basil-pork
+ut-pad-thai | fr-shrimp-pad-thai
+fr-ca-kho-to | fr-vietnamese-caramel-fish

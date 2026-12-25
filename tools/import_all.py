@@ -587,6 +587,31 @@ def quality(r, ing_by_id):
     return (f["gf"] and f["nf"], f["gf"], f["nf"], not r.get("amountsEstimated"), not r.get("timesEstimated"), not r.get("servingsEstimated"), min(len(r["steps"]), 6), len(r["description"]) > 20)
 
 
+def leave_out_duplicates(out, report):
+    """Leave out the second copy of a dish that both older sources have (duplicates.txt).
+    The one kept takes its photo if it has none, and its name as a search word.
+    Returns [(name, id of the one kept, cuisine)] so the other sources don't bring the dish back."""
+    by_id, gone, names = {r["id"]: r for rs in out.values() for r in rs}, set(), []
+    for line in (TOOLS / "duplicates.txt").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        keep, others = [x.strip() for x in line.split("|")]
+        for other in (x.strip() for x in others.split(",")):
+            if keep not in by_id or other not in by_id or keep in gone or other in gone:
+                sys.exit(f"duplicates.txt: check '{line}' (is the id right?)")
+            a, b = by_id[keep], by_id[other]
+            if b.get("photo") and not a.get("photo"):
+                a["photo"] = b["photo"]
+            if b["name"] not in a["tags"]:
+                a["tags"].append(b["name"])
+            gone.add(other)
+            names.append((b["name"], keep, b["cuisine"]))
+            report["left_out_twice"].append((other, f"same dish as {keep}"))
+    for source in out:
+        out[source] = [r for r in out[source] if r["id"] not in gone]
+    return names
+
+
 def choose_new(rows, ing_by_id, taken_names, report):
     """The recipes to add from the ordinary-text sources: {source: [recipe]}, {source: [gluten-/nut-free version]}."""
     good = []
@@ -705,6 +730,8 @@ def main(raw):
                 if tag == "vegetarian" and ok and tag not in src["srcDiets"] and "pescatarian" not in src["srcDiets"]:
                     diet_mismatch.append((r["id"], "ours says vegetarian, source doesn't"))
 
+    twice = leave_out_duplicates(out, report)
+
     # Gluten-free / nut-free versions of imported recipes.
     converted = {"unitools": [], "forkrecipe": []}
     for srcname, recipes in out.items():
@@ -731,7 +758,7 @@ def main(raw):
     # The ordinary-text sources. The older recipes are finished with, so every ingredient can have its exact weights now.
     for i in ingredients:
         add_weights(i)
-    taken_names = [(r["name"], r["id"], r["cuisine"]) for r in ours + out["unitools"] + out["forkrecipe"]]
+    taken_names = [(r["name"], r["id"], r["cuisine"]) for r in ours + out["unitools"] + out["forkrecipe"]] + twice
     with ProcessPoolExecutor(WORKERS, initializer=start_worker, initargs=(everything, wording)) as pool:
         shares = WORKERS * 2
         plain = pool.submit(read_part, raw, None)          # the longest job, so it starts first
@@ -765,6 +792,7 @@ def main(raw):
                     del r["variants"]
     safe_or_out(out, converted, {rid: row[3] for rid, row in checked.items()}, report)
     known = {r["id"] for table in (out, converted) for rs in table.values() for r in rs} | {r["id"] for r in ours}
+    known |= {rid + v for rid, _ in report["left_out_twice"] for v in ("", "-gf", "-nf", "-gfnf")}      # left out on purpose
     lost = [rid for rid, fix in FIXES["fixes"].items() if rid not in known and not fix.get("drop")] + [n for n in times if re.match("(?:fr|ut|wb|pd|ml|hc|own)-", n) and n not in known]
     if lost:
         print("fixes for recipes that aren't there (is the id right?):", ", ".join(lost))
@@ -849,6 +877,7 @@ def main(raw):
     md += section("Pages skipped (not a dish, or no ingredients or method)", [(t, why) for _, t, why in new_skipped], 200)
     md += section("Rejected: UniTools", report["unitools_rejected"])
     md += section("Rejected: ForkRecipe", report["forkrecipe_rejected"])
+    md += section("The same dish in both older sources, one kept (duplicates.txt)", report["left_out_twice"])
     md += section("Duplicates skipped: UniTools", report["unitools_duplicate"])
     md += section("Duplicates skipped: ForkRecipe", report["forkrecipe_duplicate"])
     md += section("Calories differ a lot from the source's own figure (ours used)",
