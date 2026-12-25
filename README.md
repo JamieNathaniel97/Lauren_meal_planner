@@ -250,6 +250,12 @@ http://localhost:8000/tools/validate.html while serving the repo.
   the gluten allergy), and notes about nuts only to people who chose nut-free.
   Nobody else sees them. With Strict (coeliac) on, the box is red. Ordinary
   products such as sausages keep their ordinary name.
+- **Bread is just "bread" unless you choose gluten-free.** Ordinary recipes
+  store "gluten-free bread", "gluten-free stock cube" and so on; people who
+  haven't chosen gluten-free see "bread" and "stock cube", with a line under
+  the ingredients on how to keep the recipe gluten-free (`plainTerms` in
+  `js/derive.js`). `tools/validate.py` checks that nobody who chose
+  gluten-free loses the wording.
 - The recipe book chip
   **"Gluten-free & nut-free"** filters to those recipes for anyone.
 - Nutrition and allergen information is worked out from the ingredient list

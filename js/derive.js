@@ -119,7 +119,7 @@ export const NOTE_ABOUT = { gluten: /gluten|wheat/i, nuts: /\bnuts?\b/i };
 
 /** Has this profile asked for gluten-free recipes? */
 export const wantsGlutenFree = (profile) => !!profile
-  && ((profile.diets || []).includes("gluten-free") || (profile.allergens || []).includes("gluten"));
+  && ((profile.diets || []).includes("gluten-free") || (profile.allergens || []).includes("gluten") || !!profile.coeliac);
 
 /** Has this profile asked for nut-free recipes? */
 export const wantsNutFree = (profile) => !!profile
@@ -130,6 +130,33 @@ export const wantsNutFree = (profile) => !!profile
 export function labelNotes(derived, profile) {
   const gluten = wantsGlutenFree(profile), nuts = wantsNutFree(profile);
   return derived.checkLabels.filter((c) => (gluten && NOTE_ABOUT.gluten.test(c.reason)) || (nuts && NOTE_ABOUT.nuts.test(c.reason)));
+}
+
+// Bought foods that ordinary recipes list as gluten-free although an ordinary one does the same job.
+const SWAPPABLE = new Set(["gf-chicken-stock", "gf-veg-stock", "gf-beef-stock", "stock-cubes-gf", "fish-stock", "demi-glace", "burgers", "veggie-mince"]);
+// "gluten-free" straight before one of these foods, but not "naturally gluten-free flatbread".
+const GF_FOOD = /(?<!naturally )\bgluten-free (?=((?:[\p{L}'’-]+ ){0,2}?(?:bread(?:crumb)?s?|flat ?breads?|toast|loaf|buns?|rolls?|baguettes?|ciabatta|challah|croissants?|sandwich(?:es)?|crostini|bruschetta|croutons?|crumbs?|tortillas?|pitt?as?|naan|muffins?|scones?|dumplings?|matzoh?|crackers?|biscuits?|cookies|shortbread|pretzels?|wafers?|cones?|sponge fingers|cakes?|pastry|pastries|pie shell|phyllo|filo|pizza|pasta|spaghetti|noodles?|gnocchi|flour|baking mix|blend|oats|oatmeal|cereal|beer|stock|soup|gravy|tamari))(?![\p{L}]))/giu;
+
+/** The words to show for a recipe. Ordinary recipes name gluten-free bread, stock and so on, which suits
+ *  everyone who needs it; people who haven't asked for gluten-free just see "bread" and "stock".
+ *  Gluten-free versions, and recipes built on gluten-free flour or pasta, always keep their wording.
+ *  `foods` collects what was shortened, so the page can say how to keep the recipe gluten-free. */
+export function plainTerms(recipe, profile) {
+  const foods = new Set();
+  const keep = wantsGlutenFree(profile) || /-(gf|gfnf)$/.test(recipe.id) || /gluten/i.test(recipe.name)
+    || recipe.ingredients.some((l) => !l.optional && l.id.startsWith("gf-") && !SWAPPABLE.has(l.id));
+  if (keep) return { foods, words: (s) => s, name: (s) => s };
+  const words = (s) => s.replace(GF_FOOD, (m, food, at) => {
+    foods.add(food.toLowerCase());
+    return m[0] === "G" && (at === 0 || /[.!?:(]\s*$/.test(s.slice(0, at))) ? "\u0001" : "";
+  }).replace(/\u0001(.)/gu, (_, c) => c.toUpperCase());
+  const name = (s) => {
+    const plain = s.replace(/^Gluten-free /, "").replace(/ \(gluten-free\)$/, "").replace(/ flour blend$/, " flour");
+    if (plain === s) return s;
+    foods.add(plain.toLowerCase());
+    return plain[0].toUpperCase() + plain.slice(1);
+  };
+  return { foods, words, name };
 }
 
 /** Optional extras in a recipe that clash with the profile (to warn about). */

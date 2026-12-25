@@ -12,7 +12,7 @@
 // match what the app shows. Run via tools/validate.py, or open
 // http://localhost:8000/tools/validate.html while serving the repo.
 import { loadCatalogue, stepsFor } from "../js/data.js";
-import { NOTE_ABOUT } from "../js/derive.js";
+import { NOTE_ABOUT, plainTerms } from "../js/derive.js";
 import { CUISINE_BY_ID, MEAL_TYPES, TOOL_BY_ID, DIFFICULTY, SOURCES } from "../js/constants.js";
 
 const out = document.getElementById("out");
@@ -54,6 +54,7 @@ try {
     if (i.flags.includes("gluten") !== i.allergens.includes("gluten")) problems.push(`ingredients.json: ${i.id}: gluten flag and allergen disagree`);
   }
   const used = new Set();
+  let plainWorded = 0;
 
   say("RECIPE                                   CUISINE         MEAL        KCAL  P    C    F   GF NF  LABELS");
   for (const r of cat.recipes) {
@@ -72,6 +73,19 @@ try {
       if (!v.label) problems.push(`${r.id}: variant "${v.id}" has no label`);
     }
     r.ingredients.forEach((l) => used.add(l.id));
+
+    // Anyone who asked for gluten-free sees the recipe's own words; gluten-free versions never change for anyone.
+    const said = [r.description || "", ...r.ingredients.map((l) => l.note || ""), ...r.steps];
+    const names = r.ingredients.map((l) => cat.ingById[l.id]?.name || l.id);
+    for (const profile of [{ diets: ["gluten-free"] }, { allergens: ["gluten"] }, { coeliac: true }, ...(/-(gf|gfnf)$/.test(r.id) ? [{}] : [])]) {
+      const t = plainTerms(r, profile);
+      if (said.some((s) => t.words(s) !== s) || names.some((n) => t.name(n) !== n)) problems.push(`${r.id}: gluten-free wording is hidden from someone who needs it`);
+    }
+    const t = plainTerms(r, {});
+    if (said.some((s) => t.words(s) !== s) || names.some((n) => t.name(n) !== n)) {
+      plainWorded++;
+      if (!t.foods.size) problems.push(`${r.id}: "gluten-free" was dropped without saying how to keep it gluten-free`);
+    }
 
     const p = r.d.perPortion;
     const main = r.mealTypes[0];
@@ -93,6 +107,7 @@ try {
   say(`Recipes: ${cat.recipes.length}   Ingredients: ${cat.ingredients.length} (${cat.ingredients.length - used.size} not used yet)`);
   say(`Gluten-free + nut-free: ${gfnf.length} of ${cat.recipes.length}`);
   say(`Not GF+NF: ${cat.recipes.filter((r) => !gfnf.includes(r)).map((r) => r.id).join(", ") || "none"}`);
+  say(`Ordinary recipes that say plain "bread", "stock"... unless gluten-free was chosen: ${plainWorded}`);
   say(`kcal per portion: ${Math.min(...kcals)}–${Math.max(...kcals)}`);
   say(`Cuisines: ${Object.entries(byCuisine).map(([c, n]) => `${c} ${n}`).join(", ")}`);
   if (missingCuisines.length) warnings.push(`no recipes yet for: ${missingCuisines.join(", ")}`);

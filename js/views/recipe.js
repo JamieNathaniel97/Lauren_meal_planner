@@ -1,7 +1,7 @@
 // One recipe: details, label warnings, scalable ingredients, steps.
 
 import { CUISINE_BY_ID, DIET_BY_ID, ALLERGEN_BY_ID, TOOL_BY_ID, DIFFICULTY, COST, LICENCE_URLS } from "../constants.js";
-import { fitsProfile, labelNotes, NOTE_ABOUT, optionalClashes, wantsGlutenFree } from "../derive.js";
+import { fitsProfile, labelNotes, NOTE_ABOUT, optionalClashes, plainTerms, wantsGlutenFree } from "../derive.js";
 import { stepsFor } from "../data.js";
 import { esc, $, formatQty, minutes } from "../ui.js";
 
@@ -60,7 +60,8 @@ export function renderRecipe({ app, view, route }) {
 
   // Label warnings only appear for people whose profile asks for them, in the words of the recipe too.
   const labels = labelNotes(d, profile);
-  const words = wantsGlutenFree(profile) ? (s) => s : (s) => s.replace(/ \(check the label\)/g, "");
+  const plain = plainTerms(r, profile);
+  const words = wantsGlutenFree(profile) ? (s) => s : (s) => plain.words(s.replace(/ \(check the label\)/g, ""));
   const labelList = labels.map((l) => `<li><b>${esc(l.name)}</b>${l.optional ? " (optional)" : ""}: ${esc(l.reason)}</li>`).join("");
   let labelBanner = "";
   if (profile.coeliac && labels.some((l) => NOTE_ABOUT.gluten.test(l.reason))) {
@@ -118,6 +119,7 @@ export function renderRecipe({ app, view, route }) {
     ${r.quantitiesEstimated ? `<div class="banner"><strong>Amounts worked out from ratios</strong>The original recipe gives proportions rather than amounts, so these quantities were calculated for the servings shown. Check they look right before you shop.</div>` : ""}
     ${r.amountsEstimated ? `<div class="banner"><strong>Some amounts are approximate</strong>The original recipe doesn't give an amount for everything, so the missing ones were filled in with typical amounts.</div>` : ""}
     <p class="small muted">Salt, pepper, oil and water count as staples, so they aren't included in the ingredient count.</p>
+    <p class="small muted" id="keepGf" hidden></p>
 
     <h2>Method</h2>
     <ol class="steps" id="steps">${r.steps ? r.steps.map((s) => `<li>${esc(words(s))}</li>`).join("") : `<li class="muted">Loading the method…</li>`}</ol>
@@ -140,10 +142,21 @@ export function renderRecipe({ app, view, route }) {
     ${creditLine(r)}
     ${photoUrl ? `<p class="credit small muted">Photo: ${esc(r.photo.credit || "unknown author")}, ${esc(r.photo.licence)}${r.photo.via ? `, via ${esc(r.photo.via)}` : ""}.</p>` : ""}`;
 
+  // A recipe badged gluten-free only stays so with gluten-free bread, stock and so on.
+  function drawKeepGf() {
+    const el = $("#keepGf", view);
+    if (!el || !plain.foods.size || !d.diets.includes("gluten-free")) return;
+    // "flour, plain flour" -> "plain flour"
+    const foods = [...plain.foods].filter((f, _, all) => !all.some((o) => o !== f && ` ${o} `.includes(` ${f} `)));
+    el.textContent = `To keep this recipe gluten-free, buy gluten-free versions of: ${foods.join(", ")}.`;
+    el.hidden = false;
+  }
+
   if (!r.steps) {
     stepsFor(r).then((steps) => {
       const el = $("#steps", view);
       if (el) el.innerHTML = steps.map((s) => `<li>${esc(words(s))}</li>`).join("") || `<li class="muted">No method found.</li>`;
+      drawKeepGf();
     }).catch(() => {
       const el = $("#steps", view);
       if (el) el.innerHTML = `<li class="muted">Couldn't load the method. Check your connection and try again.</li>`;
@@ -156,10 +169,11 @@ export function renderRecipe({ app, view, route }) {
     $("#ings", view).innerHTML = r.ingredients.map((l) => {
       const ing = ingById[l.id];
       const qty = l.qty == null ? (ing?.staple ? "to taste" : "") : formatQty(l.qty * scale, l.unit);
-      return `<li><span class="qty">${esc(qty)}</span><span>${esc(ing?.name || l.id)}${l.optional ? `<span class="opt">optional</span>` : ""}${l.note ? `<br><span class="note">${esc(words(l.note))}</span>` : ""}</span></li>`;
+      return `<li><span class="qty">${esc(qty)}</span><span>${esc(plain.name(ing?.name || l.id))}${l.optional ? `<span class="opt">optional</span>` : ""}${l.note ? `<br><span class="note">${esc(words(l.note))}</span>` : ""}</span></li>`;
     }).join("");
   }
   $("#less", view).addEventListener("click", () => { if (servings > 1) { servings--; drawIngredients(); } });
   $("#more", view).addEventListener("click", () => { if (servings < 20) { servings++; drawIngredients(); } });
   drawIngredients();
+  drawKeepGf();
 }
