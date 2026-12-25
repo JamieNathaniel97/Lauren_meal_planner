@@ -149,7 +149,7 @@ def build_lines(src, matcher, ing_by_id, added_each):
         issue = safety_issue(raw, ids, ing_by_id) or (safety_issue(note_main, ids, ing_by_id) if note_main.strip() else None)
         if issue:
             return None, f"safety check ({issue}): {raw}"
-        # An alternative that isn't safe for Lauren ("sunflower or peanut oil"): say so.
+        # An alternative that isn't gluten- and nut-free ("sunflower or peanut oil"): say so.
         warn = []
         alt_text = " ".join(re.findall(r"\bor\b(.*)", raw.lower() + " ; " + (l["note"] or "").lower()))
         if re.search(r"peanut|groundnut|\bnuts?\b|almond|walnut|hazelnut|cashew|pistachio|pecan|pine ?nut", alt_text) \
