@@ -37,7 +37,7 @@ export function card(r, { unfit = false } = {}) {
   else if (r.d.diets.includes("vegetarian")) badges.push(`<span class="badge">Veggie</span>`);
   // Photos load lazily from the web; offline (or if one fails) the cuisine card shows instead.
   const photo = r.photo && /^https:\/\//.test(r.photo.url)
-    ? `<img src="${esc(r.photo.url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+    ? `<img src="${esc(r.photo.url.replace("/960px-", "/500px-"))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
   return `
     <a class="card${unfit ? " unfit" : ""}" href="#/recipe/${encodeURIComponent(r.id)}">
       <div class="card-art" style="--c:${c.color}"><span aria-hidden="true">${c.emoji}</span>${photo}<span class="cuisine-label">${esc(c.label)}</span></div>

@@ -35,6 +35,16 @@ function creditLine(r) {
   return `<p class="credit small muted">Adapted from ${link(url, src.name)}${by}${terms}. Amounts, diet tags and nutrition were worked out by this app${swaps}.</p>`;
 }
 
+/** Who took the photo, linked to its page and licence. */
+function photoCredit(r) {
+  const p = r.photo;
+  const link = (href, text) => safeUrl(href) ? `<a href="${esc(safeUrl(href))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+  const cc = /^CC (BY(?:-SA)?) (\d\.\d)(?: (\w\w))?$/.exec(p.licence || "");
+  const licenceUrl = cc ? `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? cc[3].toLowerCase() + "/" : ""}` : p.licence === "CC0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : "";
+  const original = /-(gf|nf|gfnf)$/.test(r.id) ? " It shows the original dish, before the swaps." : "";
+  return `<p class="credit small muted">Photo: ${esc(p.credit || "unknown author")}, ${link(licenceUrl, p.licence)}${p.via ? `, via ${link(p.page || "", p.via)}` : ""}.${original}</p>`;
+}
+
 export function renderRecipe({ app, view, route }) {
   const { recipes, ingById } = app.catalogue;
   const r = recipes.find((x) => x.id === route.param);
@@ -140,7 +150,7 @@ export function renderRecipe({ app, view, route }) {
     </dl>
     <p class="small muted">Nutrition is an estimate worked out from the ingredients (optional extras not included). Always check packaging for allergens.</p>
     ${creditLine(r)}
-    ${photoUrl ? `<p class="credit small muted">Photo: ${esc(r.photo.credit || "unknown author")}, ${esc(r.photo.licence)}${r.photo.via ? `, via ${esc(r.photo.via)}` : ""}.</p>` : ""}`;
+    ${photoUrl ? photoCredit(r) : ""}`;
 
   // A recipe badged gluten-free only stays so with gluten-free bread, stock and so on.
   function drawKeepGf() {

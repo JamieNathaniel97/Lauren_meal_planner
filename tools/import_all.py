@@ -47,8 +47,11 @@ DATA = ROOT / "data"
 BATCH_SIZE = 100
 # source -> batch file prefix, in the order they're listed
 OLD_SOURCES = {"unitools": "unitools", "forkrecipe": "fork"}
-NEW_SOURCES = {"wikibooks": "wikibooks", "pdr": "publicdomain", "medlineplus": "medline", "howtocook": "howtocook"}
+NEW_SOURCES = {"wikibooks": "wikibooks", "pdr": "publicdomain", "medlineplus": "medline", "howtocook": "howtocook", "own": "ours"}
 PREFIXES = {**OLD_SOURCES, **NEW_SOURCES}
+
+# recipe id -> photo (url, credit, licence, via), each one looked at and matched to its dish by hand
+PHOTOS = json.loads((TOOLS / "photos.json").read_text(encoding="utf-8")) if (TOOLS / "photos.json").exists() else {}
 
 # ---- cuisines: source label or country code -> our cuisine id
 CUISINE = {}
@@ -63,7 +66,7 @@ for ids, cid in [
      "Kuwaiti Omani Armenian Azerbaijani LB IL IR SY IQ JO YE SA AE KW OM AM AZ", "middle-eastern"),
     ("Greek Cypriot GR CY", "greek"), ("Spanish ES", "spanish"), ("French French-Creole FR LU", "french"),
     ("Turkish TR", "turkish"),
-    ("Caribbean Jamaican Cuban Dominican Trinidadian Puerto-Rican CU JM DO TT", "caribbean"),
+    ("Caribbean Jamaican Cuban Dominican Trinidadian Puerto-Rican Haitian CU JM DO TT", "caribbean"),
     ("Moroccan Egyptian Tunisian Algerian Libyan North-African Sudanese MA EG TN DZ SD", "north-african"),
     ("American Asian-American Southern Cajun Creole Hawaiian US CA", "american"),
     ("British Irish English Scottish Welsh GB IE", "british"),
@@ -407,6 +410,8 @@ def convert(src, matcher, ing_by_id, added_each):
         recipe["quantitiesEstimated"] = True
     if src.get("photo"):
         recipe["photo"] = src["photo"]
+    elif recipe["id"] in PHOTOS:
+        recipe["photo"] = PHOTOS[recipe["id"]]
     if recipe_kcal_per_portion(recipe, ing_by_id) is None:
         return None, "an ingredient amount has no weight"
     if not fit_servings(recipe, ing_by_id):
@@ -536,6 +541,7 @@ def read_part(raw, part):
         plain, plain_skipped, medline, medline_skipped = import_plain.load_plain(
             raw / "public-domain-recipes" / "repo", raw / "based.cooking" / "repo", raw / "medlineplus")
         written = import_plain.load_written(TOOLS / "howtocook_en.md", "howtocook", "Chinese")
+        written += import_plain.load_written(TOOLS / "our_recipes.md", "own")
         found, skipped = plain + medline + written, [("pdr", *s) for s in plain_skipped] + [("medlineplus", *s) for s in medline_skipped]
     else:
         found, skipped = import_wikibooks.load(raw / "wikibooks" / "pages.json", part)
@@ -556,6 +562,8 @@ def read_part(raw, part):
         if r:
             set_times(r, src["source"], times)
             meat_note(r)
+            if r["id"] in PHOTOS:
+                r["photo"] = PHOTOS[r["id"]]
         rows.append((src["source"], src["srcId"], r, reason))
     return rows, skipped
 
@@ -797,6 +805,8 @@ def main(raw):
             name = f"{prefix}-{n:02d}.json"
             for r in ch:
                 r.pop("convertedFrom", None)
+                if srcname == "own":              # like the first batch: no source means written for this app
+                    r.pop("source", None)
             # Method steps go in a separate file, loaded when a recipe is opened,
             # so the recipe list starts quickly. One recipe per line keeps diffs readable.
             steps = {r["id"]: r.pop("steps") for r in ch}
@@ -828,12 +838,12 @@ def main(raw):
           f"- ForkRecipe: {len(fork) + len(fork_skipped)} read, {len(fork_skipped)} skipped as non-meals, "
           f"{len(out['forkrecipe'])} imported, {len(converted['forkrecipe'])} gluten-/nut-free versions added",
           *(f"- {label}: {sum(row[0] == s for row in new_rows)} read, {len(out[s])} imported, {len(converted[s])} gluten-/nut-free versions added"
-            for s, label in (("wikibooks", "Wikibooks Cookbook"), ("pdr", "Public Domain Recipes and based.cooking"), ("medlineplus", "MedlinePlus"), ("howtocook", "HowToCook (translated)"))),
+            for s, label in (("wikibooks", "Wikibooks Cookbook"), ("pdr", "Public Domain Recipes and based.cooking"), ("medlineplus", "MedlinePlus"), ("howtocook", "HowToCook (translated)"), ("own", "Written for this app"))),
           f"- Ingredients in the master list: {len(final_ings)} ({new_used} added for the imports)",
           "", "Top rejection reasons (ForkRecipe, UniTools): " + ", ".join(f"{r} ({n})" for r, n in reasons.most_common(8)),
           "", "Why recipes from the ordinary-text sources were left out (anything uncertain is): " + ", ".join(f"{r} ({n})" for r, n in new_reasons.most_common(12))]
     md += section("Left out by the last safety scan (gluten or nut words the rewrites couldn't make safe)", report["unsafe_words"])
-    for s, label in (("wikibooks", "Wikibooks"), ("pdr", "public-domain sites"), ("medlineplus", "MedlinePlus"), ("howtocook", "HowToCook (translated)")):
+    for s, label in (("wikibooks", "Wikibooks"), ("pdr", "public-domain sites"), ("medlineplus", "MedlinePlus"), ("howtocook", "HowToCook (translated)"), ("own", "Written for this app")):
         md += section(f"Left out: {label}", sorted(report[f"{s}_rejected"], key=lambda x: short(x[1])), 400)
         md += section(f"Duplicates skipped: {label}", report[f"{s}_duplicate"], 200)
     md += section("Pages skipped (not a dish, or no ingredients or method)", [(t, why) for _, t, why in new_skipped], 200)

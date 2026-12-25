@@ -701,7 +701,7 @@ def merge(lines):
 
 LIGHT = {"dinner": 120, "lunch": 100}      # a light main or a soup is fine when the portions look right
 TARGET_KCAL = {"dinner": 560, "lunch": 480, "breakfast": 380, "snack": 220, "dessert": 340, "side": 200}
-PREFIX = {"wikibooks": "wb", "pdr": "pd", "medlineplus": "ml", "howtocook": "hc"}
+PREFIX = {"wikibooks": "wb", "pdr": "pd", "medlineplus": "ml", "howtocook": "hc", "own": "our"}
 NOT_HEADLINE = TO_TASTE | STOCK_CUBES | {"eggs", "plain-flour", "vegetable-oil", "onion", "baking-powder", "bicarb", "yeast"}
 CHAT = re.compile(r"\bhere\b|\b[Yy]ou can see\b|\boriginal (?:recipe|is)\b|\bI\b|\bI'(?:m|ve|ll)\b|\b(?i:my|me|we|our|click|cookbook|wikipedia|wikibooks|below|above)\b|\b(?i:this (?:page|article|module|wiki)|see (?:also|the))\b|https?:")
 

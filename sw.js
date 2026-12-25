@@ -2,15 +2,15 @@
 // served from the cache first.
 // IMPORTANT: bump CACHE whenever any file changes (code, CSS or recipes),
 // otherwise installed phones keep showing the old version.
-const CACHE = "meal-planner-v7";
+const CACHE = "meal-planner-v8";
 
-// Recipe photos (from theunitools.com) are saved the first time they're
+// Recipe photos (from theunitools.com and Wikimedia Commons) are saved the first time they're
 // viewed online, so those recipes show their photo offline later. They live
 // in their own cache that survives app updates. The images have no CORS
 // headers, so they're stored as opaque responses; Chrome counts each of those
 // generously against storage, hence the cap.
 const PHOTO_CACHE = "meal-planner-photos-v1";
-const PHOTO_HOSTS = ["theunitools.com"];
+const PHOTO_HOSTS = ["theunitools.com", "thumb.wikimedia.org", "upload.wikimedia.org"];
 const PHOTO_MAX = 200;
 
 const SHELL = [

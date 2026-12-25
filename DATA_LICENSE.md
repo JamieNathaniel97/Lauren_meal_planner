@@ -49,11 +49,14 @@ Attribution-ShareAlike 4.0 International**
 
 ## Photos
 
-Recipe photos are linked from UniTools, which takes them from Wikimedia
-Commons. Each photo's author and licence are stored with the recipe (`photo`
-field) and shown on its recipe page. Photos without a stated open licence
-were left out.
+Recipe photos come from Wikimedia Commons, either directly
+(`tools/photos.json`) or through UniTools. Nothing is copied into this
+repository: the app links to each picture. Its author, licence and page are
+stored with the recipe (`photo` field) and shown on its recipe page. Photos
+without a stated open licence were left out.
 
 ## Our own recipes
 
-`data/recipes/batch-*.json` were written for this app.
+`data/recipes/batch-*.json` and `data/recipes/ours-*.json` (written out in
+`tools/our_recipes.md`) were written for this app and are shared under
+CC BY-SA 4.0.

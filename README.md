@@ -148,6 +148,13 @@ collections go through the importer below instead.
 
 ### Imported recipes
 
+Two files in `tools/` are edited by hand and read by the importer:
+
+- `our_recipes.md`: dishes written for this app. Write them the ordinary way;
+  gluten-free and nut-free versions are made automatically.
+- `photos.json`: recipe id -> Wikimedia Commons photo, author, licence and page.
+  Only openly licensed photos that were checked by eye against the dish.
+
 Two open collections, both **CC BY-SA 4.0** (licence confirmed from each
 source's own LICENSE file):
 
