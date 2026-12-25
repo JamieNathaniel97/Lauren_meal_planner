@@ -14,6 +14,7 @@
 import { loadCatalogue, stepsFor } from "../js/data.js";
 import { NOTE_ABOUT, plainTerms } from "../js/derive.js";
 import { CUISINE_BY_ID, MEAL_TYPES, TOOL_BY_ID, DIFFICULTY, SOURCES } from "../js/constants.js";
+import { AISLE_BY_ID, STORAGE_BY_ID } from "../js/stock-data.js";
 
 const out = document.getElementById("out");
 const lines = [];
@@ -51,6 +52,9 @@ try {
     ingIds.add(i.id);
     if (!i.per100g || typeof i.per100g.kcal !== "number") problems.push(`ingredients.json: ${i.id}: missing per100g`);
     if (i.checkLabel && !Object.values(NOTE_ABOUT).some((rx) => rx.test(i.checkLabel))) problems.push(`ingredients.json: ${i.id}: label warning isn't about gluten or nuts, so nobody would see it`);
+    if (!AISLE_BY_ID[i.aisle]) problems.push(`ingredients.json: ${i.id}: unknown aisle "${i.aisle}"`);
+    if (!STORAGE_BY_ID[i.storage]) problems.push(`ingredients.json: ${i.id}: unknown storage "${i.storage}"`);
+    if (i.madeFrom && !(cat.ingById[i.madeFrom] && i.units?.each)) problems.push(`ingredients.json: ${i.id}: madeFrom needs a known food and a weight for "each"`);
     if (i.flags.includes("gluten") !== i.allergens.includes("gluten")) problems.push(`ingredients.json: ${i.id}: gluten flag and allergen disagree`);
   }
   const used = new Set();

@@ -31,7 +31,7 @@ from pathlib import Path
 from import_common import (ROOT, BY_NUMBER, EACH_BY_AISLE, LIQUIDS, STOCK_CUBES, Matcher, cooked_in_fat, diet_facts, dried_beans, fit_servings, frying_note, grams_for,
                            guess_cost, infer_tools, load_ingredients, make_free_version,
                            mild_chilli, name_key, recipe_kcal_per_portion, safety_issue, slugify, spice_level, stock_line, tidy_grams)
-from import_common import TOOLS, add_weights
+from import_common import TOOLS, add_groups, add_weights
 from ingnorm import norm
 import import_forkrecipe
 import import_plain
@@ -807,6 +807,8 @@ def main(raw):
             continue
         new_used += is_new
         final_ings.append(i)
+    for p in add_groups(final_ings):
+        print("PROBLEM:", p)
     (DATA / "ingredients.json").write_text(
         "[\n" + ",\n".join("  " + json.dumps(i, ensure_ascii=False) for i in final_ings) + "\n]\n", encoding="utf-8")
 

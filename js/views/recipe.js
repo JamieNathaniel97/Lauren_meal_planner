@@ -4,6 +4,7 @@ import { CUISINE_BY_ID, DIET_BY_ID, ALLERGEN_BY_ID, TOOL_BY_ID, DIFFICULTY, COST
 import { fitsProfile, labelNotes, NOTE_ABOUT, optionalClashes, plainTerms, wantsGlutenFree } from "../derive.js";
 import { stepsFor } from "../data.js";
 import { esc, $, formatQty, minutes } from "../ui.js";
+import { mountRecipeKitchen } from "./recipe-kitchen.js"; // kitchen stock & shopping
 
 /** Only http(s) links from the data are used, so a bad value can't run script. */
 function safeUrl(u) {
@@ -186,4 +187,8 @@ export function renderRecipe({ app, view, route }) {
   $("#more", view).addEventListener("click", () => { if (servings < 20) { servings++; drawIngredients(); } });
   drawIngredients();
   drawKeepGf();
+
+  // --- Kitchen stock & shopping list (phases 2 & 4): in-stock marks and
+  // "Add missing to shopping list". See js/views/recipe-kitchen.js.
+  mountRecipeKitchen({ app, view, recipe: r, getServings: () => servings, nameOf: (id) => plain.name(ingById[id]?.name || id) });
 }

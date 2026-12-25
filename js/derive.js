@@ -28,7 +28,7 @@ export function deriveRecipe(recipe, ingById) {
   const optionalFlags = new Set();
   const checkLabels = [];
   const totals = { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
-  let ingredientCount = 0;
+  const counted = new Set();   // an ingredient used twice (butter for the base and the topping) counts once
 
   for (const line of recipe.ingredients) {
     const ing = ingById[line.id];
@@ -46,7 +46,7 @@ export function deriveRecipe(recipe, ingById) {
     }
     ing.flags.forEach((f) => flags.add(f));
     ing.allergens.forEach((a) => allergens.add(a));
-    if (!ing.staple) ingredientCount++;
+    if (!ing.staple) counted.add(ing.id);
     const grams = gramsFor(line, ing);
     if (grams == null) {
       problems.push(`no weight for unit "${line.unit}" of "${line.id}"`);
@@ -85,7 +85,7 @@ export function deriveRecipe(recipe, ingById) {
     optionalFlags: [...optionalFlags].sort(),
     containsCoconut: has("coconut"),
     checkLabels,
-    ingredientCount,
+    ingredientCount: counted.size,
     totalMins: (recipe.prepMins || 0) + (recipe.cookMins || 0),
     waitMins: recipe.waitMins || 0,   // chilling, soaking, rising... on top of totalMins
     perPortion,
@@ -137,6 +137,18 @@ const SWAPPABLE = new Set(["gf-chicken-stock", "gf-veg-stock", "gf-beef-stock", 
 // "gluten-free" straight before one of these foods, but not "naturally gluten-free flatbread".
 const GF_FOOD = /(?<!naturally )\bgluten-free (?=((?:[\p{L}'’-]+ ){0,2}?(?:bread(?:crumb)?s?|flat ?breads?|toast|loaf|buns?|rolls?|baguettes?|ciabatta|challah|croissants?|sandwich(?:es)?|crostini|bruschetta|croutons?|crumbs?|tortillas?|pitt?as?|naan|muffins?|scones?|dumplings?|matzoh?|crackers?|biscuits?|cookies|shortbread|pretzels?|wafers?|cones?|sponge fingers|cakes?|pastry|pastries|pie shell|phyllo|filo|pizza|pasta|spaghetti|noodles?|gnocchi|flour|baking mix|blend|oats|oatmeal|cereal|beer|stock|soup|gravy|tamari))(?![\p{L}]))/giu;
 
+/** A food's name in the kitchen stock and shopping list. As on recipe pages, "(gluten-free)" is only
+ *  shown on stock cubes and the like to people who asked for gluten-free. */
+export function foodName(ing, profile) {
+  if (wantsGlutenFree(profile) || !SWAPPABLE.has(ing.id)) return ing.name;
+  return dropGlutenFree(ing.name);
+}
+
+function dropGlutenFree(s) {
+  const plain = s.replace(/^Gluten-free /, "").replace(/ \(gluten-free\)$/, "").replace(/ flour blend$/, " flour");
+  return plain[0].toUpperCase() + plain.slice(1);
+}
+
 /** The words to show for a recipe. Ordinary recipes name gluten-free bread, stock and so on, which suits
  *  everyone who needs it; people who haven't asked for gluten-free just see "bread" and "stock".
  *  Gluten-free versions, and recipes built on gluten-free flour or pasta, always keep their wording.
@@ -151,10 +163,10 @@ export function plainTerms(recipe, profile) {
     return m[0] === "G" && (at === 0 || /[.!?:(]\s*$/.test(s.slice(0, at))) ? "\u0001" : "";
   }).replace(/\u0001(.)/gu, (_, c) => c.toUpperCase());
   const name = (s) => {
-    const plain = s.replace(/^Gluten-free /, "").replace(/ \(gluten-free\)$/, "").replace(/ flour blend$/, " flour");
-    if (plain === s) return s;
+    if (!/^Gluten-free | \(gluten-free\)$/.test(s)) return s;
+    const plain = dropGlutenFree(s);
     foods.add(plain.toLowerCase());
-    return plain[0].toUpperCase() + plain.slice(1);
+    return plain;
   };
   return { foods, words, name };
 }

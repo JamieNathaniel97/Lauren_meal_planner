@@ -1,0 +1,69 @@
+# Similar foods, for "you have something that will do" in the meal finder (js/match.js).
+#
+#   group: id, id, ...    any of these can stand in for another in most recipes. The first
+#                         42 recipes' ingredients already have groups in data/ingredients.json;
+#                         listing an id here moves it to that group, or starts a new one.
+#   whole < id, id        these are part of a whole food (egg yolks from eggs), and are bought as it.
+#                         How many to buy comes from the part's own weight for "each".
+#   id = tbsp 6, tsp 2    grams per spoon for a part, where the app's defaults (15 and 5) would buy
+#                         far too many. Only for the app: the importer doesn't use these.
+#
+# The app never lets a swap add gluten, nuts, an allergen, meat and so on: it only uses a similar food
+# whose diet flags and allergens are all in the recipe's own ingredient. So an ordinary food and its
+# gluten-free version belong in the same group. Don't group things that need different cooking to be
+# safe (dried kidney beans), that differ a lot in strength (scotch bonnets), or nuts.
+
+onion: shallot
+lettuce: lettuce-mixed
+chilli: green-chilli, dried-chillies
+peppery-leaves: rocket, watercress
+chicken: chicken-legs
+mince: pork-mince, turkey-mince, chicken-mince
+cheese: gruyere, semi-hard-cheese
+crumbly-cheese: feta, goats-cheese, cotija
+mozzarella: mozzarella
+hard-cheese: pecorino
+soft-cheese: cream-cheese, mascarpone
+curd-cheese: ricotta, cottage-cheese, cottage-cheese-tub
+soured-cream: soured-cream, creme-fraiche
+bread: baguette, rye-bread
+flatbread: flatbread, gf-flatbread
+breadcrumbs: breadcrumbs, gf-breadcrumbs
+any-pasta: dried-pasta
+lasagne: lasagne-sheets, gf-lasagne
+gnocchi: gnocchi, gf-gnocchi
+rice: long-grain-rice, brown-rice, cooked-rice
+short-grain-rice: arborio-rice, short-grain-rice
+noodles: egg-noodles, soba, vermicelli-wheat, glass-noodles
+self-raising-flour: self-raising-flour, gf-self-raising
+shortcrust: shortcrust-pastry, gf-pastry
+baking-mix: baking-mix, gf-baking-mix
+biscuits: biscuits, gf-biscuits
+crackers: crackers, gf-crackers
+pretzels: pretzels, gf-pretzels
+sponge-fingers: sponge-fingers, gf-sponge-fingers
+cereal: malted-cereal, cornflakes, gf-cereal
+cream-soup: cream-soup, gf-soup
+white-sauce: white-sauce, gf-white-sauce
+tinned-tomatoes: tomato-passata
+beans: white-beans, pinto-beans, black-eyed-peas
+dried-beans: dried-white-beans, dried-pinto-beans, dried-black-beans, dried-black-eyed-peas
+syrup: honey, maple-syrup, golden-syrup
+seeds: pumpkin-seeds
+vinegar: white-wine-vinegar, red-wine-vinegar, cider-vinegar, rice-vinegar, malt-vinegar
+oil: peanut-oil
+soy-sauce: dark-soy
+sweet-soy: kecap-manis, gf-kecap-manis
+oyster-sauce: oyster-sauce, gf-oyster-sauce
+hoisin: hoisin, gf-hoisin
+gochujang: gochujang, gf-gochujang
+teriyaki: teriyaki-sauce, gf-teriyaki
+asafoetida: asafoetida, gf-asafoetida
+
+eggs < egg-yolks, egg-whites
+lemon < lemon-juice, lemon-zest
+lime < lime-juice, lime-zest
+orange < orange-zest
+lemon-zest = tbsp 6, tsp 2
+orange-zest = tbsp 6, tsp 2
+lime-zest = tbsp 4, tsp 1.5

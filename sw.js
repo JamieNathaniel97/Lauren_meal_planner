@@ -2,7 +2,7 @@
 // served from the cache first.
 // IMPORTANT: bump CACHE whenever any file changes (code, CSS or recipes),
 // otherwise installed phones keep showing the old version.
-const CACHE = "meal-planner-v8";
+const CACHE = "meal-planner-v9";
 
 // Recipe photos (from theunitools.com and Wikimedia Commons) are saved the first time they're
 // viewed online, so those recipes show their photo offline later. They live
@@ -24,11 +24,23 @@ const SHELL = [
   "js/db.js",
   "js/derive.js",
   "js/ui.js",
-  "js/views/coming-soon.js",
   "js/views/find.js",
   "js/views/profile.js",
   "js/views/recipe.js",
   "js/views/recipes.js",
+  // Kitchen stock & shopping list (phases 2 & 4)
+  "css/kitchen.css",
+  "js/kitchen.js",
+  "js/stock-data.js",
+  "js/views/food-search.js",
+  "js/views/kitchen-ui.js",
+  "js/views/recipe-kitchen.js",
+  "js/views/shopping.js",
+  "js/views/stock.js",
+  // Meal finder (phase 3), shopping rounding
+  "css/find.css",
+  "js/match.js",
+  "js/rounding.js",
   "data/ingredients.json",
   "data/recipes/index.json",
   "icons/icon.svg",

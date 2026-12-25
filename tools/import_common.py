@@ -107,6 +107,34 @@ def table_ids(path):
             if l.strip() and not l.startswith(("#", "+"))}
 
 
+def add_groups(ingredients):
+    """Similar foods and "part of" links from ingredient_groups.txt, for the app's stock matching."""
+    by_id = {i["id"]: i for i in ingredients}
+    for i in ingredients:
+        i.pop("madeFrom", None)
+    problems, seen = [], set()
+    for n, line in enumerate((TOOLS / "ingredient_groups.txt").read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        if "=" in line:
+            iid, spoons = [x.strip() for x in line.split("=", 1)]
+            if iid in by_id:
+                by_id[iid].setdefault("units", {}).update({u: float(g) for u, g in (x.split() for x in _phrases(spoons))})
+            continue
+        whole = "<" in line
+        name, ids = [x.strip() for x in line.split("<" if whole else ":", 1)]
+        if whole and name not in by_id:
+            problems.append(f"ingredient_groups.txt line {n}: unknown id {name}")
+            continue
+        for iid in _phrases(ids):
+            if iid not in by_id or iid in seen:
+                problems.append(f"ingredient_groups.txt line {n}: {iid} is {'listed twice' if iid in seen else 'unknown'}")
+                continue
+            seen.add(iid)
+            by_id[iid]["madeFrom" if whole else "group"] = name
+    return problems
+
+
 def load_ingredients():
     """Existing ingredients.json plus the new master list. Returns
     (ingredients list, phrase->id dict, problems)."""
