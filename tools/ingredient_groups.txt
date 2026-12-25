@@ -17,8 +17,10 @@ onion: shallot
 lettuce: lettuce-mixed
 chilli: green-chilli, dried-chillies
 peppery-leaves: rocket, watercress
-chicken: chicken-legs
-mince: pork-mince, turkey-mince, chicken-mince
+chicken-wings: chicken-wings
+beef-mince: beef-mince
+lamb-mince: lamb-mince
+poultry-mince: turkey-mince, chicken-mince
 cheese: gruyere, semi-hard-cheese
 crumbly-cheese: feta, goats-cheese, cotija
 mozzarella: mozzarella
