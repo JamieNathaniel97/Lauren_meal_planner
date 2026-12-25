@@ -1,5 +1,5 @@
 // Profile: diet, allergens, coeliac strictness, dislikes, tools, household.
-// Starts empty; "Coeliac + nut-free" sets Lauren's needs in one tap.
+// Starts empty; "Coeliac + nut-free" sets both diets in one tap.
 
 import { DIETS, ALLERGENS, TOOLS, COELIAC_NF_PRESET, DEFAULT_PROFILE } from "../constants.js";
 import { esc, $, $$ } from "../ui.js";

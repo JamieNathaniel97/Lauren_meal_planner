@@ -200,9 +200,12 @@ can never say "vegan" while containing honey.
   between phones may come later.
 - **Stock**: have it / don't have it, plus a "running low" mark that can
   always be changed by hand.
-- **Lauren's diet comes first**: she has coeliac disease and a peanut
-  allergy, and avoids all nuts. At least three-quarters of the catalogue is
-  gluten-free and nut-free (38 of the first 40).
+- **Everyone's diet is respected**: the app is for anyone who wants help
+  planning meals. People choose their own diets and allergies in their
+  profile, and recipes and warnings follow that. Gluten-free and nut-free
+  cooking gets special care, so there's plenty of choice for people who need
+  it: at least three-quarters of the catalogue is gluten-free and nut-free
+  (38 of the first 40). For anyone who chooses gluten-free or nut-free:
   - Gluten is strict: no wheat, barley, rye, spelt, malt, couscous, ordinary
     soy sauce or ordinary oats. Gluten-free versions are separate
     ingredients (tamari, GF pasta, GF stock, GF oats).
