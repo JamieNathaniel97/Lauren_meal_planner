@@ -106,7 +106,7 @@ export const TOOLS = [
 ];
 export const TOOL_BY_ID = Object.fromEntries(TOOLS.map((t) => [t.id, t]));
 
-// The one-tap "Coeliac + nut-free" preset for Lauren (Profile screen).
+// The one-tap "Coeliac + nut-free" preset (Profile screen).
 export const COELIAC_NF_PRESET = {
   diets: ["gluten-free", "nut-free"],
   allergens: ["gluten", "peanuts", "nuts"],
